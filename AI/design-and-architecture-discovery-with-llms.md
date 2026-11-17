@@ -14,7 +14,7 @@
 - [Taller Modesto IA SCPNA 2025](./notes-from-talks-and-workshops/taller-modesto-ia-scpna-2025.md)
 - [Susurrando DDD a la IA (Fernando Aparicio)](./DDD_ft_LLMs.md#susurrando-ddd-a-la-ia-un-enfoque-para-controlar-la-variabilidad-de-los-llms)
   - Deterministic class manifest, templates to reduce variability, and bounded context canvas.
-- [SDD: Legacy / Brownfield Projects](<./Spec-Driven Development (SDD).md#legacy--brownfield-projects-l11>)
+- [SDD: Legacy / Brownfield Projects](<./Spec-Driven_Development_(SDD).md#legacy--brownfield-projects-l11>)
   - The agent reverse-engineers a constitution from existing code, READMEs, and TODOs.
 - [Peppe Silletti: Your Codebase is AI’s Playground: My Step By Step Process To Redesign A Feature With Cursor + Claude Sonnet 4.0](https://peppesilletti.substack.com/p/your-codebase-is-ais-playground-my)
   - Step-by-step adventure in untangling a confusing interface using Cursor and Claude Sonnet 4.0.

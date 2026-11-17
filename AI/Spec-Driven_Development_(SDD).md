@@ -119,6 +119,15 @@
 - **Project replanning**
   - <https://github.com/islomar/sc-spec-driven-development-files/tree/main/Video09_Project_Replanning>
   - It creates a `replanning` branch
+  - Planning can also be about improving your SDD workflow
+  - Created a skill to write and maintain a CHANGELOG.md
+    - <https://github.com/islomar/sc-spec-driven-development-files/tree/main/skills/changelog>
+
+```text
+I want to keep a CHANGELOG.md in the project root, with headings for dates. If no changelog, examine git commits and add bullets for each date. Then, as we work, we will manually invoke this skill before merging. Help me write a skill for this.
+```
+
+- TBD
 
 ### Course Summary
 
