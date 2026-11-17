@@ -5,6 +5,7 @@
 - [AI workflows and frameworks](#ai-workflows-and-frameworks)
   - [General](#general)
   - [Frameworks and workflows](#frameworks-and-workflows)
+    - [From specific people](#from-specific-people)
   - [Software factories](#software-factories)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -34,6 +35,11 @@
   - Spec Kit gives your coding agent structured processes that keep intent and evidence ahead of implementation.
   - Start with Spec-Driven Development (SDD), bug fixing, or idea assessment.
   - Run a process step by step, automate it, or shape one of your own — including processes beyond software development.
+
+### From specific people
+
+- Matt Pocock: [ask-matt](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md)
+  - idea → ship
 
 ## Software factories
 

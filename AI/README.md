@@ -8,6 +8,7 @@
   - [Language](#language)
   - [List of interesting MCPs](#list-of-interesting-mcps)
   - [List of interesting skills or plugins](#list-of-interesting-skills-or-plugins)
+    - [How to update a skill](#how-to-update-a-skill)
   - [AI and Product Management](#ai-and-product-management)
   - [TDD, LLM, TBD: PDQ, OK?](#tdd-llm-tbd-pdq-ok)
   - [LangGraph](#langgraph)
@@ -60,10 +61,23 @@
 - <https://www.skills.sh/vercel-labs/skills/find-skills>
 - <https://github.com/AminBlg/SimpleEnglish>
   - Agent skill: make LLMs write docs in ASD-STE100 Simplified Technical
-- <https://www.skills.sh/mattpocock/skills/grill-me>
+- <https://github.com/mattpocock/skills>
+  - These skills are designed to be small, easy to adapt, and composable. They work with any model.
+  - <https://www.skills.sh/mattpocock/skills/grill-me>
   - <https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/>
   - <https://www.aihero.dev/skills-grill-with-docs#its-working-if>
   - `grill-with-docs → to-spec → to-tickets → implement → code-review → retro`
+- <https://github.com/obra/superpowers>
+  - An agentic skills framework & software development methodology that works.
+  - Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+  - Superpowers creates branches and worktrees. Your rule: never create a branch, always commit on main. Superpowers does the opposite:
+  - Superpowers forces a skill before every reply.
+    It runs a SessionStart hook that loads using-superpowers, which requires invoking a skill "before ANY response including clarifying questions".
+    brainstorming says "You MUST use this before any creative work".
+    That clashes with your rule to ask clarifying questions as a short numbered list.
+    brainstorming also has a "Visual Companion" mode that runs a local browser page, which is close to the "no questionnaire server" ban.
+- Superpowers vs Matt Pocock skills
+  - tbd
 - <https://www.skills.sh/juliusbrussee/caveman/caveman>
 - <https://skills.wheresryan.sh/anatomy>
   - Name an idea in one line, and Claude draws the machine that does it.
@@ -87,6 +101,29 @@
 - [promptfoo - Red team Configuration](https://www.promptfoo.dev/docs/red-team/quickstart/)
   - Promptfoo is an open-source tool for red teaming gen AI applications.
   - <http://localhost:15500/redteam/setup>
+- <https://www.eferro.net/2026/11/building-got-cheap-complexity-didnt.html>
+  - `grill-me` (mattpocock)
+  - `complexity-review` (eferro)
+  - `hamburger-method` (eferro)
+  - `xx` (eferro)
+  - `xx` (eferro)
+  - `xx` (eferro)
+  - `xx` (eferro)
+
+![My overlapping skills: to be fixed](images/my-overlapping-skills-2026-11-14.png)
+When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
+
+### How to update a skill
+
+- `npx skills update [skill-name] -g`
+  - For example: `npx skills update complexity-review -g`
+- To update ALL the skills`npx skills update -g`
+- To see what changed in a skill:
+
+```sh
+gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexity-review' \
+  --jq '.[0:5][] | .sha[0:7] + " " + (.commit.message | split("\n")[0])'
+```
 
 ## AI and Product Management
 
