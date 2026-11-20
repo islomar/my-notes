@@ -28,6 +28,5 @@
 
 ## My own prompts
 
-- [Project onboarding guidelines](./prompts/project-onboarding-guidelines.md)
-- [Document system architecture](./prompts/document-system-architecture.md)
-- [Quick onboarding guide](./prompts/quick-onboarding-guide.md)
+- These prompts are now the [`onboard-repo` skill](https://github.com/islomar/ai-office/blob/main/skills/onboard-repo/SKILL.md).
+- My other prompts live in [`ai-office/prompts`](https://github.com/islomar/ai-office/tree/main/prompts).
