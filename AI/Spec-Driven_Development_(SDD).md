@@ -3,6 +3,7 @@
 **Table of Contents** *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [Spec-Driven Development (SDD)](#spec-driven-development-sdd)
+  - [General](#general)
   - [Tools](#tools)
   - [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl - 15.10.2025](#understanding-spec-driven-development-kiro-spec-kit-and-tessl---15102025)
   - [Course Spec-Driven Development with Coding Agents](#course-spec-driven-development-with-coding-agents)
@@ -24,6 +25,10 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Spec-Driven Development (SDD)
+
+## General
+
+- [Spec-Driven Development vs. Waterfall: What's Different for AI Coding?](https://www.youtube.com/watch?v=GpZ5T51jE4U) - 8 min. video by IBM Technology
 
 ## Tools
 

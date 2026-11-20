@@ -8,6 +8,7 @@
   - [Language](#language)
   - [List of interesting MCPs](#list-of-interesting-mcps)
   - [List of interesting skills or plugins](#list-of-interesting-skills-or-plugins)
+    - [How to install a skill](#how-to-install-a-skill)
     - [How to update a skill](#how-to-update-a-skill)
   - [AI and Product Management](#ai-and-product-management)
   - [TDD, LLM, TBD: PDQ, OK?](#tdd-llm-tbd-pdq-ok)
@@ -101,17 +102,39 @@
 - [promptfoo - Red team Configuration](https://www.promptfoo.dev/docs/red-team/quickstart/)
   - Promptfoo is an open-source tool for red teaming gen AI applications.
   - <http://localhost:15500/redteam/setup>
+- Codely agent harness (21 skills): <https://www.skills.sh/codelytv/agent-harness>  
+- [Claude Code Sessions](https://github.com/apappascs/claude-code-sessions)
+  - Session intelligence for Claude Code
+  - Search, analyze, and manage evry session across all your projects
 - <https://www.eferro.net/2026/11/building-got-cheap-complexity-didnt.html>
   - `grill-me` (mattpocock)
-  - `complexity-review` (eferro)
-  - `hamburger-method` (eferro)
-  - `xx` (eferro)
-  - `xx` (eferro)
+    - "I asked for exactly that format: one question, a few options, I pick or I write my own answer."
+  - Converge
+    - (using both "complexity-review" and "hamburger-method") "find which points add a lot of complexity at the start, how we could solve them, and a much simpler approach".
+    - [`complexity-review`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/complexity-review) (eferro)
+    - [`hamburger-method`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/hamburger-method) (eferro)
+  - Make the change easy
+    - "Take to look at the current architecture of the service and prepare it for the feature"
+      - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
+      - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
+  - Make the easy change
+    - [`small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
   - `xx` (eferro)
   - `xx` (eferro)
 
 ![My overlapping skills: to be fixed](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
+
+### How to install a skill
+
+- List all the skills installed globally: `npx skills ls -g`
+- `npx skills@latest add eferro/skill-factory --skill=hamburger-method`
+- Globally: `npx -y skills add [repo/skill-name] -g -y`
+  - `npx -y skills add eferro/skill-factory --skill=small-safe-steps -g -y`
+- Only for Claude and Copilot: `npx -y skills add [repo/skill-name] -g -y -a claude github-copilot`
+- <https://cli.github.com/manual/gh_skill_install>
+  - `gh skill install <repository> [<skill[@version]>] [flags]`
+  - Install agent skills from a GitHub repository or local directory into your local environment.
 
 ### How to update a skill
 
@@ -294,3 +317,6 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
   - Give your coding agent a memory upgrade
   - I think for working with GitHub/GitLab issues...
   - <https://steve-yegge.medium.com/introducing-beads-a-coding-agent-memory-system-637d7d92514a>
+- [Claude Code Log](https://github.com/daaain/claude-code-log)
+  - A Python CLI tool that converts Claude Code transcript JSONL files into readable HTML and Markdown (plus JSON for tooling).
+  - VERY interesting
