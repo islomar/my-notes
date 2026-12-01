@@ -49,23 +49,44 @@
 #### Eduardo Ferro: building got cheap, complexity didn't
 
 - <https://www.eferro.net/2026/11/building-got-cheap-complexity-didnt.html>
-- `grill-me` (mattpocock)
-  - "I asked for exactly that format: one question, a few options, I pick or I write my own answer."
-- **Converge**
+- The feature: let people read their notifications from the CLI, instead of Slack.
+- **1. Diverge** (21 min.)
+  - `grill-me` (mattpocock)
+    - "I asked for exactly that format: one question, a few options, I pick or I write my own answer."
+- **2. Converge** (17 min.)
   - (using both "complexity-review" and "hamburger-method") "find which points add a lot of complexity at the start, how we could solve them, and a much simpler approach".
   - [`complexity-review`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/complexity-review) (eferro)
   - [`hamburger-method`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/hamburger-method) (eferro)
-- **Make the change easy**
+- **3. Record** (16 min.)
+  - One Jira card, slice 1 only, "and write down under what conditions we'd fill in each of the initial decisions, if that time ever comes" (postponed decisions with triggers).
+  - The ideas from the divergent phase didn't go to the bin.
+    They went to a table in the task: the postponed decision, the design we had already agreed on in case we build it, and the trigger that tells us it's time.
+    By the end of the work the table had sixteen rows.
+- **4. Make the change easy** (~1 day)
   - "Take to look at the current architecture of the service and prepare it for the feature"
     - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
     - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
-- **Make the easy change**
-  - [`small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
+- **5. Make the easy change** (~1.5 days)
+  - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
+  - [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+- **6. Learn in production** (days 3-5)
+  - Let production decide what's next.
+
+![Eduardo Ferro's workflow](images/eferro-workflow.png)
 
 #### Real-world feature build with Claude Code: every step explained (Matt Pocock)
 
-- [Real-world feature build with Claude Code: every step explained](https://www.aihero.dev/real-world-feature-build-with-claude-code)
+- [Real-world feature build with Claude Code: every step explained](https://www.aihero.dev/real-world-feature-build-with-claude-code), from March 2026
   - Video, 45 minutes
+- <https://www.aihero.dev/5-agent-skills-i-use-every-day>  
+  - `/grill-me`
+  - `/to-spec`
+  - `/to-tickets`
+  - [`/tdd`](https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd)
+  - `/improve-codebase-architecture`
+    - <https://github.com/mattpocock/skills/blob/main/docs/engineering/improve-codebase-architecture.md>
+    - <https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture>
+- [5 Agent Skills I Use Every Day](https://www.aihero.dev/5-agent-skills-i-use-every-day) - March 2026
 - He uses Claude talking when he wants to write more than a few words.
 - A change in his [course-video-manager](https://github.com/mattpocock/course-video-manager)
 - Context: Ghost lessons vs Real lessons
@@ -131,6 +152,7 @@
   - [`/prd-to-issues`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
     - Later renamed to `/to-issues`; then `/to-plan` and `/to-issues` merged into **`/to-tickets`**
     - It uses vertical slicing and user stories
+    - Breaking Down the Destination into a Journey
   - Prompt: `Let's go, let's create the issues`
   - [`> pnpm sandcastle`](https://github.com/mattpocock/course-video-manager/blob/main/package.json#L44)
   - Prompt: `Take the last five commits and create a QA plan for me. Save that QA plan in a GitHub issue. The QA plan should give me a step by step guide on how to test every single part of the new implementation.`

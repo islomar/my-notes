@@ -8,7 +8,13 @@
   - [Language](#language)
   - [List of interesting MCPs](#list-of-interesting-mcps)
   - [List of interesting skills or plugins](#list-of-interesting-skills-or-plugins)
-    - [Code review skills](#code-review-skills)
+    - [Skills for Code reviews](#skills-for-code-reviews)
+    - [Skills for vertical/story slicing](#skills-for-verticalstory-slicing)
+    - [Skills for testing](#skills-for-testing)
+    - [Skills for refactoring](#skills-for-refactoring)
+    - [Skills for TDD](#skills-for-tdd)
+    - [Skills for learning](#skills-for-learning)
+    - [Skills for SW design](#skills-for-sw-design)
     - [How to install a skill](#how-to-install-a-skill)
     - [How to update a skill](#how-to-update-a-skill)
   - [AI and Product Management](#ai-and-product-management)
@@ -61,6 +67,13 @@
 
 - <https://github.com/lexler/skill-factory>
 - <https://github.com/eferro/skill-factory>
+  - [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
+  - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
+  - [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+  - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
+  - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture)  
+  - [`/refactoring`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/refactoring)
+  - [`/ce-retro](https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/output_skills/ai/ce-retro/SKILL.md)
 - <https://www.skills.sh/>
 - <https://www.skills.sh/vercel-labs/skills/find-skills>
 - <https://github.com/AminBlg/SimpleEnglish>
@@ -117,9 +130,39 @@
 ![My overlapping skills: fix pending](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
 
-### Code review skills
+### Skills for Code reviews
 
 - <https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md>
+
+### Skills for vertical/story slicing
+
+- [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps)
+- [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
+
+### Skills for testing
+
+- [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
+- [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+
+### Skills for refactoring
+
+- [`/refactoring`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/refactoring)
+- [`/improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
+
+### Skills for TDD
+
+- <https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd>
+- <https://github.com/eferro/skill-factory/blob/main/output_skills/testing/tdd>
+
+### Skills for learning
+
+- <https://github.com/mattpocock/skills/tree/main/skills/engineering/retro>
+- [`/ce-retro](<https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/>
+
+### Skills for SW design
+
+- [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
+- [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture)  
 
 ### How to install a skill
 
