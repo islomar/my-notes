@@ -10,6 +10,10 @@
 
 # Interesting AI trainings
 
+<!-- Course titles and descriptions are quoted from their sources. -->
+<!-- vale write-good.TooWordy = NO -->
+<!-- vale write-good.Cliches = NO -->
+
 ## Free
 
 - Agentic AI on AWS

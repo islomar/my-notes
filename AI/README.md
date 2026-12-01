@@ -26,8 +26,10 @@
 
 - **LLM**:    Large Language Model
 - **RAG**:    Retrieval-Augmented Generation
+<!-- vale write-good.TooWordy = NO -->
 - **MCW**:    Maximum Context Window
 - **MECW**:   Maximum Effective Context Window
+<!-- vale write-good.TooWordy = YES -->
 
 ## Learning resources (training, courses)
 
@@ -53,7 +55,7 @@
 ## List of interesting MCPs
 
 - <https://www.eventcatalog.dev/docs/development/developer-tools/mcp-server/introduction>
-- MCP servers can bloat your context window quite rapidly by providing large numbers of tool definitions
+- MCP servers can bloat your context window rapidly by providing large numbers of tool definitions
 
 ## List of interesting skills or plugins
 
@@ -64,14 +66,18 @@
 - <https://github.com/AminBlg/SimpleEnglish>
   - Agent skill: make LLMs write docs in ASD-STE100 Simplified Technical
 - <https://github.com/mattpocock/skills>
+  <!-- vale write-good.Passive = NO -->
   - These skills are designed to be small, easy to adapt, and composable. They work with any model.
+  <!-- vale write-good.Passive = YES -->
   - <https://www.skills.sh/mattpocock/skills/grill-me>
   - <https://github.com/mattpocock/skills/blob/main/skills/engineering/grill-with-docs/>
   - <https://www.aihero.dev/skills-grill-with-docs#its-working-if>
   - `grill-with-docs → to-spec → to-tickets → implement → code-review → retro`
 - <https://github.com/obra/superpowers>
+  <!-- vale write-good.TooWordy = NO -->
   - An agentic skills framework & software development methodology that works.
   - Superpowers is a complete software development methodology for your coding agents, built on top of a set of composable skills and some initial instructions that make sure your agent uses them.
+  <!-- vale write-good.TooWordy = YES -->
   - Superpowers creates branches and worktrees. Your rule: never create a branch, always commit on main. Superpowers does the opposite:
   - Superpowers forces a skill before every reply.
     It runs a SessionStart hook that loads using-superpowers, which requires invoking a skill "before ANY response including clarifying questions".
@@ -108,7 +114,7 @@
   - Session intelligence for Claude Code
   - Search, analyze, and manage every session across all your projects
 
-![My overlapping skills: to be fixed](images/my-overlapping-skills-2026-11-14.png)
+![My overlapping skills: fix pending](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
 
 ### Code review skills
@@ -158,7 +164,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
   - Clean start:
     - put the system in a known "valid" state and prove it before beginning the next unit of work.
   - Easy recovery
-    - Save and validate intermediate steps as we work, so we can always make a "safe retreat"
+    - Save and check intermediate steps as we work, so we can always make a "safe retreat"
     - Save your game
     - `git commit`
   - Fast feedback
@@ -216,7 +222,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
 - [Are You Using Claude Code Wrong? 6 Fixes That Change Everything](https://www.youtube.com/watch?v=6eZmX3b7ErQ)
   - Boris Cherny (Anthropic)
   - <https://howborisusesclaudecode.com/>
-  - Every gap left in a request is filled with a guess.
+  - Claude fills every gap left in a request with a guess.
     - We don't need anymore a long prompt with the role at the beginning and a long list, but a clear intent, WHAT we want, how much effort to spend and how it should check its own work.
   - For anything with some complexity, flip it around and make Claude ask the questions: "Interview me until you could write the spec, then write it to spec.md"
     - I feel that's `/grill-me`
@@ -245,7 +251,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
         - `/doctor prompt-audit` finds instructions written for older models, files that no longer exist, and lines that contradict each other.
       - CLAUDE keeps an automatic **memory** for every project.
         As you work, it saves notes about you, the corrections given, the work in project, where things live... The first 200 lines of that memory load into every conversation, like your own instructions.
-        - Type `/memory` every couple of weeks, open the auto memory folder, and read what has been written there about you. You can edit or delete anything that's no longer true
+        - Type `/memory` every couple of weeks, open the auto memory folder, and read what Claude wrote there about you. You can edit or delete anything that's no longer true
 - [What Does Quality Look Like When Software Development Becomes Agentic?](https://www.youtube.com/watch?v=2QiguGJo1s4) - 20 min. - Modern Software Engineering (October 2026)
 - [How We Build Effective Agents: Barry Zhang, Anthropic](https://www.youtube.com/watch?v=D7_ipDqhtwk) - 15 min. (April 2025)
   - Workflows: LLMs orchestrated by code
@@ -277,10 +283,12 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
 - [How Do LLMs Work? A Guide to Large Language Models](https://autogenai.com/blog/how-do-llms-work/)
 - [Unreasonable Claim of Reasoning Ability of LLM: Part 1](https://pkghosh.wordpress.com/2023/11/24/unreasonable-claim-of-reasoning-ability-of-llm/)
 - <https://poloclub.github.io/transformer-explainer/> (Transformer visually explained)
+<!-- vale write-good.TooWordy = NO -->
 - [Context Is What You Need: The Maximum Effective Context Window for Real World Limits of LLMs](https://www.arxiv.org/abs/2509.21361)
   - "A few top of the line models in our test group failed with as little as 100 tokens in context; most had severe
     degradation in accuracy by 1000 tokens in context. All models fell far short of their Maximum Context Window by as
     much as 99 percent."
+  <!-- vale write-good.TooWordy = YES -->
   - [Chat with ChatGPT 5 about the paper](https://chatgpt.com/share/68dcc26b-fcb4-8011-8b20-fb4d9c81fcb9)
 - [Tokenizer and token counter (GPT, Claude, Gemini, Grok)](https://gptforwork.com/tools/tokenizer)
 - Brown M&Ms
@@ -293,7 +301,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
   - Hair-on-Fire product market fit archetype
   - Sell before you build
   - ICP: Ideal Customer Profile
-    - In sales and marketing, an ICP is a detailed description of the type of company or customer that would be the most
+    - In sales and marketing, an ICP is a detailed description of the kind of company or customer that would be the most
       valuable for a business to target
 - [CLI agent to pull customer quotes related to an opportunity (Else van der Berg)](https://www.youtube.com/watch?v=IOAX32v00ME)
   - <https://www.notion.so/Prompts-for-Product-Discovery-1c9660ca2b52805f8a06e17de26801f8>
@@ -309,4 +317,4 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
   - <https://steve-yegge.medium.com/introducing-beads-a-coding-agent-memory-system-637d7d92514a>
 - [Claude Code Log](https://github.com/daaain/claude-code-log)
   - A Python CLI tool that converts Claude Code transcript JSONL files into readable HTML and Markdown (plus JSON for tooling).
-  - VERY interesting
+  - **Interesting**

@@ -70,10 +70,10 @@
 - A change in his [course-video-manager](https://github.com/mattpocock/course-video-manager)
 - Context: Ghost lessons vs Real lessons
   - Ghost lessons do not exist on disk
-  - A real lesson can be converted back to a Ghost lesson
+  - You can convert a real lesson back to a Ghost lesson
 - Goals:
   - Being able to add a real lesson directly, not having to convert it from a Ghost lesson.
-  - Same for deleting: it should not be needed to convert the Real lesson to Ghost to be able to delete it.
+  - Same for deleting: you should be able to delete a Real lesson without converting it to Ghost first.
   - Being able to create Ghost course
 - Steps followed:
   - Used the VS Code terminal.
@@ -92,10 +92,10 @@
     - `Can you give me the trade-offs of both of these approaches?`
     - Sometimes he drives more, sometimes it let the `grill-me` skill driving.
     - `/btw Describe what's going on with the Course Write service. Describe the shape of it, describe its capabilities.`
-- When the grill-me finished, and it showed the proposed work, Matt was asked "Anything I'm missing or got wrong?".
+- When the grill-me finished, and it showed the proposed work, the agent asked Matt "Anything I'm missing or got wrong?".
   He answered with `/ubiquitous-language`, a skill to add new business domain's terms to `UBIQUITOUS_LANGUAGE.md`
   - `UBIQUITOUS_LANGUAGE.md` is a business domain's glossary file to improve the communication with the LLM.
-  - The skill was deleted and replaced by [`/domain-modelling`](https://github.com/mattpocock/skills/blob/main/docs/engineering/domain-modeling.md?plain=1)
+  - Matt later replaced the skill with [`/domain-modelling`](https://github.com/mattpocock/skills/blob/main/docs/engineering/domain-modeling.md?plain=1)
     - It uses [`GLOSSARY.md`](https://github.com/mattpocock/course-video-manager/blob/main/GLOSSARY.md)
     - `/domain-modeling` builds and sharpens a project's **ubiquitous language** while you are designing.
       It challenges a term that conflicts with the glossary, asks for a precise word where you used a vague one, and tests a relationship against a concrete scenario until the boundaries are exact.
@@ -103,10 +103,10 @@
   - After finishing the grill-me and domain-modelling, he wrote: `I'm satisfied, let's /write-a-prd`
     - The agent told him something wrong and he wrote "Look harder"
     - He does NOT review the PRD
-  - Then, he ran `/prd-to-issues`, in order to convert the previous PRD into several GitHub issues
+  - Then, he ran `/prd-to-issues`, to convert the previous PRD into GitHub issues
     - It generates GitHub issues: that way, when he moves to the implementation phase with an AFK agent (Away From Keyboard)
     - They have blocking relationships
-    - It will be picked up by a Ralph loop.
+    - A Ralph loop picks them up.
     - The pieces should be neither too big nor too small
   - `Let's go, let's create the issues`
     - He didn't review the GH issues created.
@@ -116,10 +116,10 @@
       - The day shift /human) vs the night shift (AFK agent)
   - 1.5 hours later:
     - It finished after 5 iterations, with 8 commits. No `git push`
-    - He takes a very rough view of the implementation
+    - He takes a rough look at the implementation
     - Prompt: `Take the last five commits and create a QA plan for me. Save that QA plan in a GitHub issue.
       The QA plan should give me a step by step guide on how to test every single part of the new implementation.`
-  - He found several issues:
+  - He found issues:
     - Another issue found: <https://github.com/mattpocock/course-video-manager/issues/649>  
   - He runs serially, one single RALPH loop at a time
     - He mentioned he was thinking about parallelizing on Ralph loops, but he likes being able to stop and doing something else during the Ralph loops.
@@ -127,9 +127,9 @@
   - [`/grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md)
   - [`/domain-modelling`](https://github.com/mattpocock/skills/blob/main/docs/engineering/domain-modeling.md?plain=1)
   - [`/write-a-prd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)
-    - It was renamed to `/to-prd` and later to **`/to-spec`**
+    - Later renamed to `/to-prd`, then to **`/to-spec`**
   - [`/prd-to-issues`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
-    - It was renamed to `/to-issues`; later, `/to-plan` and `/to-issues` were merged into **`/to-tickets`**
+    - Later renamed to `/to-issues`; then `/to-plan` and `/to-issues` merged into **`/to-tickets`**
     - It uses vertical slicing and user stories
   - Prompt: `Let's go, let's create the issues`
   - [`> pnpm sandcastle`](https://github.com/mattpocock/course-video-manager/blob/main/package.json#L44)

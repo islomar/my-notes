@@ -19,7 +19,7 @@
 ### Paid
 
 - <https://mammothclub.com/courses?search=claude+certification>
-  - You can buy it very cheap [from Humble Bundle](https://www.humblebundle.com/software/complete-claude-and-anthropic-certification-bundle-software)
+  - You can buy it cheap [from Humble Bundle](https://www.humblebundle.com/software/complete-claude-and-anthropic-certification-bundle-software)
 
 ### Free
 
