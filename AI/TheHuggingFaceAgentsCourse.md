@@ -341,7 +341,6 @@ client = InferenceClient("deepseek-ai/DeepSeek-R1-Distill-Qwen-32B")
 - Agents in smolagents operate as **multi-step agents**.
 - smolagents supports **flexible LLM integration**, allowing you to use any callable model that meets certain criteria.
 - **Building Agents That Use Code**
-  - Xxxx
 - **Tools**
   - In smolagents, you define tools with the `@tool` decorator wrapping a Python function, or with the `Tool` class.
 - **Retrieval Agents**
