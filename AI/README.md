@@ -106,7 +106,7 @@
 - Codely agent harness (21 skills): <https://www.skills.sh/codelytv/agent-harness>  
 - [Claude Code Sessions](https://github.com/apappascs/claude-code-sessions)
   - Session intelligence for Claude Code
-  - Search, analyze, and manage evry session across all your projects
+  - Search, analyze, and manage every session across all your projects
 
 ![My overlapping skills: to be fixed](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
@@ -217,7 +217,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
   - Boris Cherny (Anthropic)
   - <https://howborisusesclaudecode.com/>
   - Every gap left in a request is filled with a guess.
-    - We don't need anymore a long prompt with the role at the begining and a long list, but a clear intent, WHAT we want, how much effort to spend and how it should check its own work.
+    - We don't need anymore a long prompt with the role at the beginning and a long list, but a clear intent, WHAT we want, how much effort to spend and how it should check its own work.
   - For anything with some complexity, flip it around and make Claude ask the questions: "Interview me until you could write the spec, then write it to spec.md"
     - I feel that's `/grill-me`
     - If what you want is visual, better show an image instead of describing it.
