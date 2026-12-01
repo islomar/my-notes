@@ -8,7 +8,7 @@
     - [From specific people](#from-specific-people)
       - [General](#general-1)
       - [Eduardo Ferro: building got cheap, complexity didn't](#eduardo-ferro-building-got-cheap-complexity-didnt)
-      - [Real-world feature build with Claude Code: every step explained (Mat Pocock)](#real-world-feature-build-with-claude-code-every-step-explained-mat-pocock)
+      - [Real-world feature build with Claude Code: every step explained (Matt Pocock)](#real-world-feature-build-with-claude-code-every-step-explained-matt-pocock)
   - [Software factories](#software-factories)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
@@ -61,10 +61,8 @@
     - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
 - Make the easy change
   - [`small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
-- `xx` (eferro)
-- `xx` (eferro)  
 
-#### Real-world feature build with Claude Code: every step explained (Mat Pocock)
+#### Real-world feature build with Claude Code: every step explained (Matt Pocock)
 
 - [Real-world feature build with Claude Code: every step explained](https://www.aihero.dev/real-world-feature-build-with-claude-code)
   - Video, 45 minutes
@@ -118,13 +116,13 @@
       - The day shift /human) vs the night shift (AFK agent)
   - 1.5 hours later:
     - It finished after 5 iterations, with 8 commits. No `git push`
-    - He takes a ver rough view of the implementation
+    - He takes a very rough view of the implementation
     - Prompt: `Take the last five commits and create a QA plan for me. Save that QA plan in a GitHub issue.
       The QA plan should give me a step by step guide on how to test every single part of the new implementation.`
   - He found several issues:
     - Another issue found: <https://github.com/mattpocock/course-video-manager/issues/649>  
   - He runs serially, one single RALPH loop at a time
-    - He mentioned he was thinking about parallelizing on Ralph loops, but  
+    - He mentioned he was thinking about parallelizing on Ralph loops, but he likes being able to stop and doing something else during the Ralph loops.
 - **Summary of the process**:
   - [`/grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md)
   - [`/domain-modelling`](https://github.com/mattpocock/skills/blob/main/docs/engineering/domain-modeling.md?plain=1)
