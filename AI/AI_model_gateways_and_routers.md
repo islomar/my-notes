@@ -26,7 +26,7 @@
   - OpenCode can **route work to different models/providers automatically through agents/subagents**:
     <https://opencode.ai/docs/agents/>
     - Use the `description` option to provide a brief description of what the agent does and when to use it.
-  - Additional option: [opencode-model-router](https://github.com/marco-jardim/opencode-model-router)
+  - Another option: [opencode-model-router](https://github.com/marco-jardim/opencode-model-router)
 
 ## Routerly
 

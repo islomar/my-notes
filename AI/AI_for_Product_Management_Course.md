@@ -42,7 +42,7 @@
   - Automatically recognize patterns and trends in a data set
   - Decision making examples
   2. Experimentation
-  - Learn what's working and implement changes quickly
+  - Learn what's working and ship changes quickly
   - E.g. suggest what to test for multi-variant feature testing and run tests automatically
   3. Communication
   - Automate the creation of key product documentation
@@ -66,7 +66,7 @@
   1. What areas of your product need to change?
      - Use product analytics to identify areas of friction
   2. What areas of your product will remain?
-  3. What completely new additions to your product are now possible?
+  3. What new additions to your product are now possible?
 
 ### Laying a foundation with AI principles (Pendo's ones)
 
@@ -81,11 +81,11 @@
 
 ### Four levels of AI
 
-- Level 1: There is no involvement from AI and everything is manual.
+- Level 1: No involvement from AI; everything is manual.
 - Level 2: The process is still manual and driven by the human, but AI is there to assist, provide insights, and give
   recommendations.
 - Level 3: AI drives the process and the human is there to fine-tune, edit, decline, and approve things.
-- Level 4: There is no human involvement and the process is fully automated by AI, like a self-driving car.
+- Level 4: No human involvement; AI fully automates the process, like a self-driving car.
 
 ## Module 4: AI and the product-led organization
 
@@ -95,7 +95,7 @@
   1. Align each function around the product
   2. Make decisions with data over gut feel
   3. Use the product as a marketing channel
-  4. Have amazing onboarding
+  4. Have great onboarding
   5. Help users help themselves
   6. Collect and use feedback from customers
 - **Three benefits of AI in a product-led organization**
@@ -124,7 +124,7 @@
   2. Delivering an "aha" moment as soon as possible
      - E.g. an in-app guide
      - AI can help identify what to offer in the free vs paid versions. E.g. identify users who engage with X feature Y
-      times in the first three months, go on to stay engaged in the product for the remainder of their subscription
+      times in the first three months, go on to stay engaged in the product for the rest of their subscription
       term.
   3. Committing to best-in-class usability
   4. Delighting users to encourage stickiness
@@ -139,13 +139,13 @@
 
 ## Module 6: Making product development smarter
 
-- **Product Management Life Cycle**: A cyclical framework for how great products are built and improved.
+- **Product Management Life Cycle**: A cyclical framework for how teams build and improve great products.
 - **Phases of the Product Management Life Cycle**
   - Phase 0: Define a Business Outcome
-    - Start with a clear business objective that you're looking to achieve
+    - Start with a clear business goal that you're looking to achieve
   - Phase 1: Discover
     - Uncover the pain points of both your customers and the larger market.
-  - Phase 2: Validate / Ideation
+  - <!-- vale write-good.TooWordy = NO -->Phase 2: Validate / Ideation<!-- vale write-good.TooWordy = YES -->
     - Determine the right solution to move forward with
     - AI-powered tools can allow for **quick analysis of data points** across mediums (e.g. interviews, surveys, in-app
       polls, service request tickets, etc.) and make recommendations based on the findings
@@ -153,8 +153,8 @@
     - Partner with engineers and product designers to ensure your idea comes to life as intended
   - Phase 4: Launch
     - Build a launch plan to make sure customers adopt and continue using new functionality
-  - Phase 5: Evaluate
-    - Use quantitative and qualitative data to evaluate the success of a launch
+  - <!-- vale write-good.TooWordy = NO -->Phase 5: Evaluate<!-- vale write-good.TooWordy = YES -->
+    - Use quantitative and qualitative data to measure the success of a launch
   - Phase 6: Iterate
     - Determine how you can improve what you've built
 - Example: we want to increase customer retention by a certain percentage. Questions to ask during discovery:

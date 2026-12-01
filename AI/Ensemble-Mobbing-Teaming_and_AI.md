@@ -15,7 +15,9 @@
 
 What happens when collaborative programming meets artificial intelligence?
 
+<!-- vale write-good.TooWordy = NO -->
 In this session, we’ll explore how mobbing and AI can complement each other to accelerate learning, improve code quality, and strengthen team alignment.
+<!-- vale write-good.TooWordy = YES -->
 
 We’ll share real examples of AI-assisted mobbing—from refactors to retros—and discuss what worked, what didn’t, and how to keep humans at the center of collaboration.
 

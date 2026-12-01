@@ -21,8 +21,8 @@
 
 - <https://huggingface.co/mcp-course>
 - Authors
-  - Ben Burtenshaw
-  - Alex Notov
+  - <!-- vale Dotfiles.Spelling = NO -->Ben Burtenshaw<!-- vale Dotfiles.Spelling = YES -->
+  - <!-- vale Dotfiles.Spelling = NO -->Alex Notov<!-- vale Dotfiles.Spelling = YES -->
 - [Discord MCP Course](https://discord.com/channels/879548962464493619/1373973086897967214)
 - [Model Content Protocol Course from Hugging Face - MCP Course Introduction](https://www.youtube.com/watch?v=p4q6LI-2yZ8)
 - [Written materials](https://huggingface.co/learn/mcp-course/unit0/introduction)
@@ -64,11 +64,11 @@
   - Either a `result` (for success) or an `error` (for failure)
 - **Notifications**: One-way messages that don’t require a response. Typically sent from Server to Client to provide
   updates or notifications about events.  
-- Two primary **transport mechanisms** are supported:
+- MCP supports two primary **transport mechanisms**:
   - stdio (Standard Input/Output)
-    - The stdio transport is used for local communication, where the Client and Server run on the same machine:
+    - The stdio transport serves local communication, where the Client and Server run on the same machine:
   - HTTP + SSE (Server-Sent Events) / Streamable HTTP
-    - The HTTP+SSE transport is used for remote communication, where the Client and Server might be on different
+    - The HTTP+SSE transport serves remote communication, where the Client and Server might be on different
       machines
 
 ### Understanding MCP Capabilities
@@ -86,7 +86,7 @@
     - Control: Resources are application-controlled, meaning the Host application typically decides when to access them.
     - Use Cases: Accessing file contents, retrieving database records, reading configuration information.
   - **Prompts**
-    - Prompts are predefined templates or workflows that guide the interaction between the user, the AI model, and the
+    - Prompts: predefined templates or workflows that guide the interaction between the user, the AI model, and the
       Server’s capabilities.
     - Control: Prompts are user-controlled, often presented as options in the Host application’s UI.
     - Use Cases: Common workflows, specialized task templates, guided interactions.
@@ -112,9 +112,9 @@
 
 - Think of the Host as your main application (like an AI assistant or IDE) and the Client as a specialized module within
   that Host responsible for handling MCP communications.
-- Anthropic’s Claude Desktop stands as one of the most prominent MCP Clients, providing integration with various MCP
+- Anthropic’s Claude Desktop stands as one of the most prominent MCP Clients, providing integration with a range of MCP
   Servers.
-- Cursor’s MCP Client implementation enables AI-powered coding assistance through direct integration with code editing
+- Cursor’s MCP Client implementation enables AI-powered coding help through direct integration with code editing
   capabilities.
 - **MCP Configuration Files**
   - MCP hosts use configuration files to manage server connections. These files define which servers are available and
@@ -123,8 +123,8 @@
   - For local servers using stdio transport, the configuration includes the command and arguments to launch the server
     process
   - For remote servers using HTTP+SSE transport, the configuration includes the server URL
-  - Environment variables can be passed to server processes using the `env` field.
-- You can also use **tiny agents** as MCP Clients to connect directly to MCP servers from your code.
+  - You can pass environment variables to server processes using the `env` field.
+- You can also use <!-- vale write-good.Weasel = NO -->**tiny agents**<!-- vale write-good.Weasel = YES --> as MCP Clients to connect directly to MCP servers from your code.
 
 ### Gradio MCP Integration
 

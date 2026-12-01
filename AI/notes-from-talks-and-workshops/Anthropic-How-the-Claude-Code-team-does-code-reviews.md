@@ -9,7 +9,7 @@
 # How the Claude Code team does code reviews
 
 - [My private notes](https://docs.google.com/document/d/1XVtGOodMnkV03cyL-gqitSFXnllmQSymi899OJHZGTs/edit?tab=t.0#heading=h.vk9u67evdyj3)
-  - Goal: At least 90% of PRs can be merged without human in the loop.
+  - Goal: merge at least 90% of PRs without a human in the loop.
   - Verifier agents challenging Finders agents
   - Intensive use of feature flags
   - REVIEW.md

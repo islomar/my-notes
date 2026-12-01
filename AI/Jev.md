@@ -29,7 +29,7 @@
   - Not trained on specialized domains
   - Not a generative chat model
     - Jev doesn’t generate text, so you can’t chat with it. To ask it questions, you have to define the shape of the
-      answer. Kind of like writing multiple choice questions.
+      answer. Kind of like writing <!-- vale write-good.TooWordy = NO -->multiple choice<!-- vale write-good.TooWordy = YES --> questions.
 - **Benefits**
   - 20-200x faster
     - our service is currently in us-west so where you request from matters.

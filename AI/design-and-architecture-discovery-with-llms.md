@@ -23,7 +23,7 @@
 
 - [RepoMix](https://github.com/yamadashy/repomix)
   - 📦 Repomix is a powerful tool that **packs your entire repository into a single, AI-friendly file**.
-  - It is perfect for when you need to feed your codebase to Large Language Models (LLMs) or other AI tools like Claude,
+  - <!-- vale write-good.TooWordy = NO -->It is perfect<!-- vale write-good.TooWordy = YES --> for when you need to feed your codebase to Large Language Models (LLMs) or other AI tools like Claude,
     ChatGPT, DeepSeek, Perplexity, Gemini, Gemma, Llama, Grok, and more.
 
 ## My own prompts

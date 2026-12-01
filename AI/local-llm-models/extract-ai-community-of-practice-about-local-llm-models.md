@@ -8,7 +8,7 @@
   - [One concept you should learn early: parameters are not file size](#one-concept-you-should-learn-early-parameters-are-not-file-size)
   - [And another concept: VRAM isn't the only memory that matters](#and-another-concept-vram-isnt-the-only-memory-that-matters)
   - [The learning path I'd use in your case](#the-learning-path-id-use-in-your-case)
-    - [Stage 1 — Ollama + one tiny model](#stage-1--ollama--one-tiny-model)
+    - [Stage 1 — Ollama + one small model](#stage-1--ollama--one-small-model)
     - [Stage 2 — Observe your GPU while inference runs](#stage-2--observe-your-gpu-while-inference-runs)
     - [Stage 3 — Compare 1.7B vs 4B vs 8B](#stage-3--compare-17b-vs-4b-vs-8b)
     - [Stage 4 — Install LM Studio as well](#stage-4--install-lm-studio-as-well)
@@ -18,14 +18,14 @@
   - [What I would *not* do initially](#what-i-would-not-do-initially)
   - [One especially useful project for you](#one-especially-useful-project-for-you)
   - [And eventually: build your own local RAG](#and-eventually-build-your-own-local-rag)
-    - [So my concrete first evening with local LLMs would be](#so-my-concrete-first-evening-with-local-llms-would-be)
+    - [My concrete first evening with local LLMs would be](#my-concrete-first-evening-with-local-llms-would-be)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Extract about local LLM models from AI Community of Practice
 
 Your laptop is a perfectly reasonable machine for **learning how local LLMs work**, even though its RTX 3050 Ti with 4
-GB VRAM puts a fairly hard ceiling on the size of models you can run comfortably.
+GB VRAM puts a hard ceiling on the size of models you can run comfortably.
 
 Let's explore concrete uses such as unlimited experimentation, coding with OpenCode/Ollama, local RAG over private
 documents, transaction categorisation, and hybrid architectures where a strong cloud model orchestrates smaller local
@@ -33,13 +33,13 @@ ones. That makes a good learning path for you too.
 
 ## First: what “running an LLM locally” actually means
 
-There are several layers that are easy to mix up.
+Some layers are easy to mix up.
 
 A **model** is something like Qwen, Gemma, Llama, Mistral, DeepSeek, etc. These are the neural-network weights.
 
 A **runtime/inference engine** is the software that actually executes those weights on your CPU/GPU. The important names you'll encounter are:
 
-- **llama.cpp** — low-level, extremely important ecosystem component; optimized local inference, especially with GGUF
+- **llama.cpp** — low-level, central ecosystem component; optimized local inference, especially with GGUF
   models.
 - **Ollama** — much friendlier model/runtime manager built to make local inference feel almost like Docker: `pull`,
   `run`, API, etc.
@@ -105,8 +105,8 @@ For example, Ollama's current `qwen3:4b` package is around **2.5 GB**, which mak
 experiment for your 4 GB GPU. The 8B Qwen package is around 5.2 GB, so it can't live entirely in your VRAM and would
 require some CPU/RAM participation. ([Ollama][1])
 
-Your 3050 Ti therefore isn't going to compete with ChatGPT, Claude or the group's Qwen3.8-27B experiments. That's not
-the objective.
+Your 3050 Ti isn't going to compete with ChatGPT, Claude or the group's Qwen3.8-27B experiments. That's not
+the goal.
 
 ## One concept you should learn early: parameters are not file size
 
@@ -164,12 +164,12 @@ IQ4_XS
 
 For now, you don't need to understand every format. **Q4_K_M is a perfectly good default starting point.**
 
-Interestingly, your Telegram group has already reached the next-order question: extreme quantization can look
-surprisingly good on benchmarks while noticeably damaging real reasoning behaviour. A recent discussion there explicitly
+Your Telegram group has already reached the next-order question: extreme quantization can look
+good on benchmarks while noticeably damaging real reasoning behaviour. A recent discussion there explicitly
 notes that a heavily compressed 27B model looked impressive metrically but fell apart on tasks such as finding and
 fixing bugs.
 
-That's a very important lesson:
+That's an important lesson:
 
 > model parameter count + benchmark score + quantization level do not tell you the whole story.
 
@@ -236,14 +236,14 @@ I wouldn't start with Hugging Face Transformers, CUDA programming, RAG framework
 
 I'd build the stack gradually.
 
-### Stage 1 — Ollama + one tiny model
+### Stage 1 — Ollama + one small model
 
 For Ubuntu, I'd start with **Ollama**.
 
 It hides enough complexity to let you experiment while still exposing the important concepts. It also has an API and
 integrates directly with coding tools later.
 
-Your very first model could be:
+Your first model could be:
 
 ```bash
 ollama run qwen3:4b
@@ -312,7 +312,7 @@ and:
 ollama list
 ```
 
-You'll start understanding which models are loaded and what resources they're using.
+You'll start understanding which models are in memory and what resources they're using.
 
 ---
 
@@ -350,12 +350,12 @@ VRAM
 RAM
 ```
 
-That experiment will teach you more than several hours of reading about local inference.
+That experiment will teach you more than hours of reading about local inference.
 
-You'll probably see the 4B model become particularly interesting for your hardware: much more capable than the tiny
-model while still being small enough to fit largely or completely on the GPU depending on context/cache.
+You'll probably see the 4B model become particularly interesting for your hardware: much more capable than the smallest
+model while still being small enough to fit partly or fully on the GPU depending on context/cache.
 
-The 8B experiment will then demonstrate what happens when a model doesn't comfortably fit in VRAM.
+The 8B experiment will then show what happens when a model doesn't comfortably fit in VRAM.
 
 ---
 
@@ -365,7 +365,7 @@ After you've used Ollama from the command line, try **LM Studio**.
 
 It gives you a visual model browser and makes model parameters, quantizations and context easier to inspect.
 
-Your machine just meets LM Studio's recommended minimum dedicated GPU requirement: its current documentation recommends
+Your machine just meets the lowest dedicated GPU spec LM Studio recommends: its current documentation recommends
 **at least 4 GB VRAM**, which is exactly what you have. ([LM Studio][4])
 
 I wouldn't choose *between* Ollama and LM Studio yet.
@@ -382,7 +382,7 @@ Once you are comfortable with those, go one layer down.
 
 This is where **llama.cpp** enters.
 
-A huge part of today's local-model ecosystem uses the **GGUF** model format. llama.cpp can run GGUF models directly and
+A large part of today's local-model ecosystem uses the **GGUF** model format. llama.cpp can run GGUF models directly and
 can also download compatible models from Hugging Face. ([GitHub][5])
 
 For example:
@@ -462,7 +462,7 @@ And the answers point toward a few good use cases.
 remain entirely on your computer. One group member considers building a private knowledge base over contracts
 specifically for that reason.
 
-**Unlimited experimentation.** Once the model is downloaded, there is no per-token API bill. That makes things such as
+**Unlimited experimentation.** Once you download the model, there is no per-token API bill. That makes things such as
 running 5,000 evaluations, batch-classifying documents or repeatedly trying agent strategies attractive. This is one of
 the strongest motivations mentioned in the group.
 
@@ -507,7 +507,7 @@ MacBook Pro
 
 Different world.
 
-Trying to force a 27B model onto your machine via massive CPU/RAM offload will mostly teach you the meaning of the word
+Trying to force a 27B model onto your machine via massive CPU/RAM offload will mainly teach you the meaning of the word
 *slow*. :-)
 
 ---
@@ -539,7 +539,7 @@ Give it a **small throwaway repository**, preferably something where you already
 Then ask it to:
 
 1. understand the project;
-2. add one tiny feature;
+2. add one small feature;
 3. write tests;
 4. refactor something;
 5. diagnose an intentional bug.
@@ -560,7 +560,7 @@ What does it hallucinate?
 
 What does it fix by running commands and observing feedback?
 
-Those questions connect very closely to the kind of AI/software-development exploration happening in your Telegram
+Those questions connect closely to the kind of AI/software-development exploration happening in your Telegram
 community.
 
 ---
@@ -594,7 +594,7 @@ After that I'd make this your second project:
 
 Use some documents that you genuinely care about.
 
-That teaches you several fundamental things at once:
+That teaches you fundamental things at once:
 
 **embeddings, semantic search, retrieval, context engineering, hallucinations, context-window limitations and privacy.**
 
@@ -604,7 +604,7 @@ The Telegram group's RPG-book RAG experiment is basically this same idea.
 
 ---
 
-### So my concrete first evening with local LLMs would be
+### My concrete first evening with local LLMs would be
 
 I'd keep it deliberately simple:
 
@@ -635,7 +635,7 @@ ollama launch opencode --model qwen3:4b
 Ollama officially supports OpenCode integration, so you don't need to spend your first session configuring adapters and
 endpoints manually. ([Ollama][6])
 
-That gives you a very clean progression:
+That gives you a clean progression:
 
 **LLM → quantization → inference → GPU/VRAM → context → Ollama → local API → coding agent → RAG → hybrid local/cloud
 architectures.**

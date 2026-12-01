@@ -1,3 +1,5 @@
+<!-- vale Dotfiles.Spelling = NO -->
+
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents** *generated with [DocToc](https://github.com/thlorenz/doctoc)*
@@ -27,6 +29,8 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+<!-- vale Dotfiles.Spelling = YES -->
+
 # AI Code Assistants & LLMs
 
 ## General
@@ -36,7 +40,7 @@
 - [Enterprise AI Playbook](https://platforms.substack.com/p/how-to-win-at-enterprise-ai-a-playbook)
 - <https://models.dev/>
 - [LangSmith](https://www.langchain.com/langsmith): observability
-  - LangSmith is a unified observability & evals platform where teams can debug, test, and monitor AI app performance —
+  - LangSmith is a unified observability & evals platform where teams can <!-- vale write-good.TooWordy = NO -->debug, test, and monitor AI app performance<!-- vale write-good.TooWordy = YES --> —
     whether building with LangChain or not.
 - [12-Factor Agents - Principles for building reliable LLM applications](https://github.com/humanlayer/12-factor-agents?)
 - [Turn off your AI Assistant for Code Katas](https://coding-is-like-cooking.info/2025/07/turn-off-your-ai-assistant-for-code-katas/)
@@ -72,7 +76,7 @@
 
 - [AI Engineering in the real world](https://newsletter.pragmaticengineer.com/p/ai-engineering-in-the-real-world) (The
   Pragmatic Engineer)
-  - Several tools, tech stacks and real life use cases mentioned
+  - Tools, tech stacks and real life use cases mentioned
 - GitHub Copilot
 - Cursor
 - [Kiro (from AWS)](https://kiro.dev/): Agentic development environment
@@ -89,7 +93,7 @@
   - <https://openai.com/index/introducing-codex/>
   - Use `AGENTS.md`
 - [Augment Code](https://www.augmentcode.com/)
-  - It can be integrated with both VSCode and JetBrains
+  - It integrates with both VSCode and JetBrains
   - Sponsor of Kent Beck
 - [KAgent](https://k8scockpit.tech/posts/kagent): Agentic AI for k8s
   - <https://www.cncf.io/blog/2025/04/15/kagent-bringing-agentic-ai-to-cloud-native/>
@@ -123,7 +127,7 @@
 - [Manus](https://manus.im)
   - E.g. for research, resume screening, data analysis, etc.
 - [warp](https://www.warp.dev/)
-  - Warp is the fastest way to build with multiple AI agents—from writing code to shipping it.
+  - <!-- vale write-good.TooWordy = NO -->Warp is the fastest way to build with multiple AI agents<!-- vale write-good.TooWordy = YES -->—from writing code to shipping it.
 
 ### Anthropic Claude
 
@@ -132,7 +136,7 @@
 
 ### Cursor
 
-- [How to implement DDD code using Artificial Intelligence](https://www.youtube.com/watch?v=jYOKb_OuKxU), 9 min. video
+- [<!-- vale write-good.TooWordy = NO -->How to implement DDD code using Artificial Intelligence<!-- vale write-good.TooWordy = YES -->](https://www.youtube.com/watch?v=jYOKb_OuKxU), 9 min. video
   - <https://codely.com/en/blog/how-to-implement-ddd-code-using-ai>
 - [How to use Cursor AI to build side projects](https://newsletter.eng-leadership.com/p/how-to-use-cursor-ai-to-build-side)
 
@@ -193,15 +197,15 @@
 - <https://x.com/steipete/status/1955274140832731203>
   - "Building a new feature, I let Opus 4.1 pair program with GPT-5 High via @RepoPrompt. Opus directs, GPT-5
     implements, Gemini Flash applies file edits."
-- **Llewellyn Falco's** code principles for GenAI:
+- **<!-- vale Dotfiles.Spelling = NO -->Llewellyn Falco's<!-- vale Dotfiles.Spelling = YES -->** code principles for GenAI:
   - We prefer simple, clean, maintainable solutions over clever or complex ones.
   - Readability and maintainability are primary concerns
   - Self-documenting names and code.
   - Small functions.
   - Follow single responsibility principle in classes and functions.
-- [Emily Bache's mental model when working with Agentic AI](https://www.youtube.com/watch?v=U6PM8WehhJg)
+- [<!-- vale Dotfiles.Spelling = NO -->Emily Bache's<!-- vale Dotfiles.Spelling = YES --> mental model when working with Agentic AI](https://www.youtube.com/watch?v=U6PM8WehhJg)
   - Start with user needs
-  - Break down the problem into smaller chunks that can be solved separately
+  - Break down the problem into smaller chunks you can solve separately
   - Take a suitable chunk and specify the needed behaviour in some detail.
   - Also specify coding standards
   - Get the tool to write some code
@@ -233,7 +237,7 @@
 - [Can We Make AI Code Assistants Smarter by Asking Them to Write Their Own Rules?](https://nik1379616.substack.com/p/can-we-make-ai-code-assistants-smarter)
 - <https://www.eferro.net/2025/03/vibe-coding-building-things-from.html>
 - <https://codely.com/en/blog/how-to-implement-ddd-code-using-ai>
-- [Dan Abramov](https://bsky.app/profile/danabra.mov/post/3lt5mebcpw22y)
+- [<!-- vale Dotfiles.Spelling = NO -->Dan Abramov<!-- vale Dotfiles.Spelling = YES -->](https://bsky.app/profile/danabra.mov/post/3lt5mebcpw22y)
 - <https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/>
 - [An engineer's guide to vibe design (with prompts)](https://posthog.com/newsletter/vibe-designing)
 - [Vibe designing prompting: wireframe with an LLM](https://newsletter.posthog.com/i/165773384/step-wireframe-with-an-llm)
@@ -282,11 +286,13 @@
 
 ### My own prompts
 
-- [General guidelines, Spring Boot, project onboarding, etc.](prompts)
+- [General guidelines, Spring Boot, project onboarding, etc.](https://github.com/islomar/my-notes/tree/23ae2ac/AI/prompts)
 
 ### "How to turn ChatGPT into your personal teacher"
 
 <https://www.linkedin.com/posts/ruben-hassid_how-to-turn-chatgpt-into-your-personal-teacher-activity-7314512192559579137-1Trs>
+
+<!-- vale off -->
 
 "Act as an expert tutor who helps me master any topic through an interactive, interview-style course. The process must
 be recursive and personalized.
@@ -321,6 +327,8 @@ Here’s what I want you to do:
 
 Let’s begin: ask me what I want to learn."
 
+<!-- vale on -->
+
 ### Prompt injection and hacking
 
 - <https://gandalf.lakera.ai/>
@@ -352,18 +360,22 @@ screencast using Ollama
 - [Gemini CLI or Jules: Which tool is for you?](https://medium.com/@denisetkwan/gemini-cli-or-jules-which-tool-is-for-you-20b7d857641d)
 - [Cómo ser del 5% que sí genera valor con IA generativa](https://nikeyes.github.io/como-ser-el-5-por-ciento-que-si-generan-valor-con-IA-generativa-es/)
 
+<!-- vale Dotfiles.Spelling = NO -->
+
 ## AI Talks - Lada Kesseler: Augmented Coding: Mapping the Uncharted Territory
+
+<!-- vale Dotfiles.Spelling = YES -->
 
 - <https://www.youtube.com/watch?v=_LSK2bVf0Lc>
 - <https://lexler.github.io/augmented-coding-patterns>
 - LLMs cannot learn from you
   - Fixed model weights
-  - It is stateless
+  - It's stateless
 - Context rot: "lost in the middle"
 - LLM has limited focus
   - Better focused specialists than generalist files
   - Main development agent with ground rules to catch bad practices. Same rules as a focused committer agent. The main
-    agent never warned about committing node_modules or style violations. The focused committer caught both immediately.
+    agent never warned about committing `node_modules` or style violations. The focused committer caught both immediately.
 - Reference docs
   - Ground rules always on, and loading specific files only when needed:
     - Guides
@@ -392,7 +404,7 @@ screencast using Ollama
       - scratchpad.md
 - Ground rules
   - "Prefer simple solutions"
-  - "Be very honest. Tell me something I need to know even if I don't want to hear it"
+  - <!-- vale off -->"Be very honest. Tell me something I need to know even if I don't want to hear it"<!-- vale on -->
   - "Be proactive and flag issues before they become problems"
   - "use ./speak.sh tool to talk to me out loud when you warn me about issues"  
 - Semantic zoom
@@ -405,11 +417,11 @@ screencast using Ollama
 - Knowledge Checkpoint
   - Before attempting implementation, checkpoint the plan:
   - Example: spend 30 minutes outlining feature architecture with AI. Extract to project.md, commit. AI's implementation
-    fails. Reset in under a minute, try again - your planning is preserved. You can course correct, but you're starting
+    fails. Reset in under a minute, try again - your planning stays intact. You can course correct, but you're starting
     from a known good state.
 - Parallel implementations  
 - Offload Determinism
-  - Script everything that can be scripted
+  - Script everything you can
   - Example "Capturing screenshots": Need to update app screenshot frequently. Don't ask AI each time to "take
     screenshot using Puppeteer" - unreliable.
     - Instead: "Make me a shell script to capture screenshot at iPhone dimensions." AI figures out Puppeteer,
@@ -439,19 +451,19 @@ This is EXTREMELY IMPORTANT:
 - When you show me a potential error or miss, start your response with❗️emoji
 ```
 
-- **Check Alignment**: before letting AI implement, make it show its understanding:
+- **Check Alignment**: before letting AI write code, make it show its understanding:
   - "Tell me what you're going to do before you do it"
   - "Show me your plan" or "Draw an architecture diagram"
   - "What questions do you have?" (not "ask me 3 questions" - let it surface real confusion)
   - "What are you trying to achieve?"
-  - Force it to be very succinct - makes what it tells you scannable.
+  - Force it to be succinct - makes what it tells you scannable.
 - **Context Markers**: use visual markers (emojis) to signal active context:
   - Start every response with a marker showing current mode
   - Different markers for different contexts/roles
-  - Stack markers when multiple contexts active
+  - Stack markers when more than one context is active
   - Special markers for specific actions (errors, re-reads)
   - Can be impromptu one-offs for crucial instructions (when adding an important instruction mid-conversation, ask it to
-    reply to you with an additional emoji)
+    reply to you with an extra emoji)
 
 ## Pending
 

@@ -2,7 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 **Table of Contents** *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
-- [Difference between Omniroute, pi, Hermes, Opencode](#difference-between-omniroute-pi-hermes-opencode)
+- [Difference between OmniRoute, pi, Hermes, OpenCode](#difference-between-omniroute-pi-hermes-opencode)
   - [1. Pi: the engineer's toolkit](#1-pi-the-engineers-toolkit)
   - [2. OpenCode: the pragmatic middle ground](#2-opencode-the-pragmatic-middle-ground)
   - [3. Claude Code: probably the most mature turnkey experience](#3-claude-code-probably-the-most-mature-turnkey-experience)
@@ -25,13 +25,15 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-# Difference between Omniroute, pi, Hermes, Opencode
+# Difference between OmniRoute, pi, Hermes, OpenCode
 
 For an experienced engineer who cares about
 **TDD, small safe steps, understanding the changes, and retaining control over the workflow**, the differences are more
 important than simply “which model is smartest.”
 
 Here’s the practical comparison as of **September 2026**.
+
+<!-- vale write-good.Weasel = NO -->
 
 |                            | **Pi**                    | **OpenCode**                    | **Claude Code**                   | **Codex CLI**                |
 | -------------------------- | ------------------------- | ------------------------------- | --------------------------------- | ---------------------------- |
@@ -47,7 +49,9 @@ Here’s the practical comparison as of **September 2026**.
 | Provider lock-in           | **Very low**              | **Very low**                    | Anthropic-centric                 | OpenAI-centric               |
 | Best fit                   | Build your own workflow   | Flexible daily driver           | Turnkey Claude experience         | Turnkey GPT/Codex experience |
 
-There is one important caveat: **agent quality = harness × model**. Comparing OpenCode to Claude Code, for example,
+<!-- vale write-good.Weasel = YES -->
+
+One important caveat: **agent quality = harness × model**. Comparing OpenCode to Claude Code, for example,
 isn't entirely fair if OpenCode is running a weaker model. OpenCode or Pi can themselves run Claude, GPT-family models,
 Gemini, etc.
 
@@ -65,7 +69,7 @@ bash
 ```
 
 Pi then expects you to build upward using **TypeScript extensions, skills, prompt templates and packages**. It also
-supports `AGENTS.md`/`CLAUDE.md` project instructions and multiple providers. ([Pi][1])
+supports `AGENTS.md`/`CLAUDE.md` project instructions and different providers. ([Pi][1])
 
 This means that instead of accepting:
 
@@ -125,9 +129,9 @@ If you spend time configuring Pi exactly around your development philosophy, the
 
 ## 2. OpenCode: the pragmatic middle ground
 
-OpenCode occupies a very nice position between Pi and Claude Code.
+OpenCode occupies a nice position between Pi and Claude Code.
 
-It's a finished application, but it remains largely **provider-neutral and deeply configurable**.
+It's a finished application, but it remains **provider-neutral and deeply configurable**.
 
 It supports many model providers directly and can also use a gateway such as OmniRoute. ([OpenCode][4])
 
@@ -157,7 +161,7 @@ Each can have:
 - its own tools
 - its own permissions
 
-For example, a review agent can literally be configured to have:
+For example, you can literally configure a review agent to have:
 
 ```text
 edit  → DENY
@@ -179,7 +183,7 @@ git push *          → deny
 
 rather than giving the model a generic yes/no terminal permission. ([OpenCode][6])
 
-That's excellent for agentic engineering.
+That's a strong fit for agentic engineering.
 
 You could have:
 
@@ -205,9 +209,9 @@ Reviewer
    read-only
 ```
 
-There is considerably more guardrail enforcement here than merely telling an LLM:
+This enforces considerably more guardrails than merely telling an LLM:
 
-> Don't modify anything yet.
+> <!-- vale write-good.TooWordy = NO -->Don't modify anything yet.<!-- vale write-good.TooWordy = YES -->
 
 ---
 
@@ -229,13 +233,13 @@ That vertically integrated approach has real advantages.
 
 Claude's models are explicitly trained/prompted around long-running agentic work, remaining-context awareness, context
 compaction and subagent orchestration. Anthropic's current model guidance specifically discusses using Claude across
-multiple context windows and delegating to isolated subagents. ([Claude Platform Docs][7])
+context windows and delegating to isolated subagents. ([Claude Platform Docs][7])
 
-Claude Code has also become a substantial production product rather than an experiment. Anthropic's analysis of roughly
+Claude Code has also become a serious production product rather than an experiment. Anthropic's analysis of roughly
 **400,000 actual Claude Code sessions** found that usage has moved beyond simple autocomplete/debugging into end-to-end
 building, testing, deployment and operations. ([Anthropic][8])
 
-The experience is therefore more like:
+The experience is more like:
 
 ```text
 claude
@@ -247,7 +251,7 @@ claude
 
 and let it go.
 
-Claude Code also has a very mature ecosystem around:
+Claude Code also has a mature ecosystem around:
 
 ```text
 CLAUDE.md
@@ -260,7 +264,7 @@ permissions
 plugins/extensions
 ```
 
-So calling it “less customizable than Pi” doesn't mean it isn't customizable.
+Calling it “less customizable than Pi” doesn't mean it isn't customizable.
 
 It means:
 
@@ -278,7 +282,7 @@ That's a meaningful distinction.
 
 ## 4. Codex CLI: increasingly the “give it a serious engineering problem” tool
 
-Codex now occupies a position fairly analogous to Claude Code, but around OpenAI's coding models.
+Codex now occupies a position analogous to Claude Code, but around OpenAI's coding models.
 
 The notable difference is where the current OpenAI models put a lot of their strength:
 **long-horizon reasoning over difficult engineering tasks**.
@@ -317,7 +321,7 @@ Work agent. ([OpenAI Help Center][10])
 
 Imagine you ask all four:
 
-> Add optimistic locking to this aggregate.
+> <!-- vale write-good.TooWordy = NO -->Add optimistic locking to this aggregate.<!-- vale write-good.TooWordy = YES -->
 
 ### Claude Code
 
@@ -341,7 +345,7 @@ run tests
 explain
 ```
 
-Very fluid.
+Fluid.
 
 ### Codex
 
@@ -408,7 +412,7 @@ That is a fundamentally different degree of control.
 
 Suppose you instruct an autonomous coding agent:
 
-> Implement feature X using TDD.
+> <!-- vale write-good.TooWordy = NO -->Implement feature X using TDD.<!-- vale write-good.TooWordy = YES -->
 
 Most agents tend eventually to collapse that into:
 
@@ -450,7 +454,7 @@ attention to that rather than benchmark scores alone.
 
 ## Model freedom is the biggest architectural divide
 
-There are effectively two camps.
+Effectively, two camps exist.
 
 ### Vertically integrated
 
@@ -530,7 +534,7 @@ Modern coding agents instead compact or hand off state.
 Claude's current models explicitly understand remaining context and Anthropic recommends persistent external state for
 long-running agent work. ([Claude Platform Docs][7])
 
-Pi exposes this philosophy especially clearly. For example, its agenticoding package offers a `handoff` mechanism so you
+Pi makes this philosophy especially visible. For example, its agenticoding package offers a `handoff` mechanism so you
 can deliberately start a clean phase without dragging the entire old conversation forward. ([Pi][3])
 
 That can produce:
@@ -558,7 +562,7 @@ I like that considerably more than pretending a giant conversation is “memory.
 
 ## Cost changes the answer
 
-There are two different ways to pay.
+You can pay in two different ways.
 
 ### Subscription approach
 
@@ -567,7 +571,7 @@ Claude Code can consume usage included with applicable Claude subscriptions.
 Codex can consume the Codex allowance included in eligible ChatGPT plans; signing into Codex with ChatGPT uses that
 plan's usage rather than API billing. ([Anthropic][11])
 
-So if you're already paying for one ecosystem, its CLI can have very attractive marginal cost.
+If you're already paying for one ecosystem, its CLI can have an attractive marginal cost.
 
 ### API/model marketplace approach
 
@@ -673,7 +677,7 @@ That leads to the simplest characterization:
 For **your style of software development**, I would investigate **OpenCode first and Pi second**. Not because they're
 inherently “better” than Claude Code or Codex, but because your development process itself is unusually explicit; the
 ability to encode that process rather than merely prompt for it has disproportionate value. Claude Code and Codex would
-remain very useful as either complementary tools or, indirectly, model/agent backends for particular tasks.
+remain useful as either complementary tools or, indirectly, model/agent backends for particular tasks.
 
 [1]: https://pi.dev/docs/latest?utm_source=chatgpt.com "Pi Documentation · Documentation · Pi"
 [2]: https://pi.dev/docs/latest/skills?utm_source=chatgpt.com "Skills · Documentation · Pi"

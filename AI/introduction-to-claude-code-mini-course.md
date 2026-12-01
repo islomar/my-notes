@@ -21,7 +21,7 @@
     - [Cowork](#cowork)
     - [Agent SDK](#agent-sdk)
   - [Other interesting commands](#other-interesting-commands)
-  - [Ideas to implement/try](#ideas-to-implementtry)
+  - [Ideas to build/try](#ideas-to-buildtry)
   - [To share](#to-share)
   - [To read](#to-read)
 
@@ -63,7 +63,7 @@
       - OK for simple tasks, like refactors.
     - **Fable**
   - The model can not do anything in your machine, it's the harness which does it.
-  - The models can be used through an API: the one offered by Anthropic, but also AWS Bedrock, Vertex, etc.
+  - You can use the models through an API: the one offered by Anthropic, but also AWS Bedrock, Vertex, etc.
   - The model is **stateless**
     - Every time we call the model, it starts from zero.
     - If you switch models mid-chat conversation, it will break cache (`prompt caching`): ideally you shouldn't switch
@@ -72,13 +72,13 @@
 - **Effort levels**: how hard you want the model to "think". Low, medium, high.
 - `/fast` toggles fast mode — same model, faster output.
 
-![claude assembled prompt](introduction-to-claude-code-course/claude-assembled-prompt.png)
+![Claude assembled prompt](introduction-to-claude-code-course/claude-assembled-prompt.png)
     - **Tool schemas** is every action can Claude Code can take on my behalf (JSON schema), so that the model know what
-      it has available. - **System prompt** is hardcoded in Claude Code itself. - **Environment information -
+      it has available. - **System prompt**: hardcoded in Claude Code itself. - **Environment information -
       **Messages array**: User prompt, claude.md file, skill lists, etc.
 
-![claude assembled prompt json](introduction-to-claude-code-course/claude-assembled-prompt-json.png)
-![claude api calls](introduction-to-claude-code-course/claude-api-calls.png)
+![Claude assembled prompt JSON](introduction-to-claude-code-course/claude-assembled-prompt-json.png)
+![Claude API calls](introduction-to-claude-code-course/claude-api-calls.png)
 
 - The **agentic loop** is the continuous back-and-forth process between the harness (Claude Code) and the API/model.
 
@@ -89,7 +89,7 @@
 - <https://github.com/lydiahallie/demo-issue-tracker>
 - The `CLAUDE.md` file provides context to the AI model about the project's structure, conventions, technologies used,
   commands, architecture, and data flow. It helps reduce the number of tool calls by giving the model upfront
-  information about the codebase, preventing it from needing to make additional queries to understand basic project
+  information about the codebase, preventing it from needing to make extra queries to understand basic project
   details.
 - Demo using Claude Code v2.1.116 and Sonnet 4.6 with high effort
 - `/init`
@@ -114,7 +114,7 @@
 ### Permissions
 
 - In `.claude/settings.json` we can define specific permissions
-![claude settings json](introduction-to-claude-code-course/claude-settings-json.png)
+![Claude settings JSON](introduction-to-claude-code-course/claude-settings-json.png)
 - `/permissions`
   - You can see what you allow, deny, ask, etc. and configure from there
   - Hierarchy: managed settings > global > project > user
@@ -135,14 +135,14 @@
   - Trade off when using max: setting the effort level to max provides deeper reasoning but results in higher inference
     costs and more expensive usage. The model may also overthink simple tasks that don't require extensive reasoning.
 - The thing that it affects the most the size of a context window is **resuming** an old conversation. The conversation
-  is cached for some time, but if you resume it and it not cached, it costs tokens for you.
+  stays cached for some time, but if you resume it and it's not cached, it costs tokens for you.
 - Her experience: when it passes 300k-400k tokens, depending on the model, she just compacts it herself or clears it or
   starts a new session.
 - The model does not read the entire conversation on every call because there's also a prompt caching happening in the
   API.
   - The entire prefix of your prompt gets cached on the API layer.
   - Only the newly appended assistant message and the user message actually get read by the API at that point
-- The standard context window is 200,000 tokens, but it can be extended up to 1 million tokens.
+- The standard context window is 200,000 tokens, but you can extend it up to 1 million tokens.
 
 ### Skills
 
@@ -153,7 +153,7 @@
   - If you configure `context: fork`, it will run a sub-agent
 - You can pass arguments to a skill: `$ARGUMENTS` inside the skill
 - You can [inject dynamic context](https://code.claude.com/docs/en/skills#inject-dynamic-context)
-  - The !`<command>` syntax runs shell commands before the skill content is sent to Claude.
+  - The !`<command>` syntax runs shell commands before Claude receives the skill content.
 - You can set:
   - the `model`
   - `disable-model-invocation`: for not sending it to the model, only keeping it locally
@@ -168,15 +168,15 @@
   - `hooks:`
 - Some models are better than others invoking automatically the skills.
   - The important part is the description
-  - `when_to_use`: additional context for when Claude should invoke the skill
+  - `when_to_use`: extra context for when Claude should invoke the skill
 
 ### Skill Creator
 
 - <https://github.com/anthropics/skills/tree/main/skills/skill-creator>
 - `/skill-creator`
   - [Built-in into Claude Code](https://academy.claude.com/tutorials/how-to-create-a-skill-with-claude-through-conversation)
-  - Example: "A very simple code reviewer skill"
-- It runs evals in your skills to evaluate if they actually work  
+  - Example: <!-- vale write-good.Weasel = NO -->"A very simple code reviewer skill"<!-- vale write-good.Weasel = YES -->
+- It runs evals in your skills to check if they actually work  
 - If you add a new skill, execute `/reload-plugins`
 - [`/insights`](https://code.claude.com/docs/en/commands#all-commands)
   - Announced in February 2026
@@ -196,11 +196,11 @@
 
 ### Hooks
 
-![claude code lifecycle](introduction-to-claude-code-course/claude-code-lifecycle.png)
+![Claude Code lifecycle](introduction-to-claude-code-course/claude-code-lifecycle.png)
 
 - <https://code.claude.com/docs/en/hooks>
 - `/hooks`
-- In order to share hooks in your company: use **plugins** (it packages hooks, skills, and MCPs)
+- To share hooks in your company: use **plugins** (it packages hooks, skills, and MCPs)
 
 ### Subagents
 
@@ -209,11 +209,11 @@
 - <https://code.claude.com/docs/en/sub-agents>
 - Delegate task-specific work to separate agents with their own context, tools, and permissions.
 - Subagents run in isolated contexts
-- The `/agents` wizard has been removed.
+- Anthropic removed the `/agents` wizard.
   - Ask Claude to create or update subagents for you (e.g. "create a code-reviewer subagent that ..."),
 - Prompt: "Use subagents to search these 5 directories"
 - You can also run `/branch`, to fork the conversation into a new agent, inheriting the conversation,
-- Agents use lots of tokens (because they start from scratch, nothing cached, etc.)
+- Agents use lots of tokens (because they start empty, nothing cached, etc.)
 
 ### Agent Teams
 
@@ -221,7 +221,7 @@
 
 - Subagents can communicate among them.
 - "Use a team of 5 agents to..."
-- Agent teams use a lot more tokens than sub-agents. For most use cases, a sub-agent would be sufficient and more
+- Agent teams use a lot more tokens than sub-agents. For most use cases, a sub-agent would be enough and more
   efficient.
 - The team lead agent can notice when teammates quit or are idle and manage them accordingly.
 
@@ -255,10 +255,10 @@
 
 ### Claude Code Desktop GitHub Workflow
 
-- From Claude Design, you can "Send to Claude Code Web" and implement the design.
+- From Claude Design, you can "Send to Claude Code Web" and build the design.
 - [Claude Code Web](http://claude.ai/code)
 - `/compact`: call to the model to compact the relevant information of the context. You can compact with a hint, to know
-  what to keep or prioritize.
+  what to keep or put first.
 - `/clear` whenever you are starting a brand new task in the same session
 - [How Claude remembers your project](https://code.claude.com/docs/en/memory)
   - CLAUDE.md files
@@ -277,14 +277,14 @@
 
 ## Other interesting commands
 
-- `/autofix-pr`: Monitor and autofix any issues with the current PR.
+- `/autofix-pr`: <!-- vale off -->Monitor and autofix any issues with the current PR.<!-- vale on -->
 - Run `/remote-control` to take this session with you and pick up right where you left off on any device. Open the Code
   tab in the Claude mobile app, or visit claude.ai/code in a browser. The session keeps running on this machine while
   your other devices act as a remote control.
 - Run `/teleport` to move a session between here and the cloud — send this one up to keep it going after you close the
   lid, or pull a web session into this terminal with full history.
 
-## Ideas to implement/try
+## Ideas to build/try
 
 - Permissions
 - Use of `/advisor`, `/insights`, `/powerup`

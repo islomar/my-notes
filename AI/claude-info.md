@@ -32,7 +32,7 @@
   - <https://claudelog.com/faqs/what-is-ultrathink/>
 - Sonnet (planning) → Haiku (execution) → Sonnet (review)
 - Press Esc at any time to stop Claude from executing.
-- REWIND: press Esc twice gives you the option to revert any files that were created or changed.
+- REWIND: press Esc twice gives you the option to revert any files Claude created or changed.
 - CLAUDE.md overwrites the prompts
 - CLAUDE.md too long?
   - Aim for 50-200 lines
@@ -51,7 +51,7 @@
 - User prompts (least priority)
   - How they stack: Levels combine (don’t replace). All rules apply simultaneously, with more specific levels overriding
     on conflicts.
-- To encourage more proactive subagent use, include phrases like "use PROACTIVELY" or "MUST BE USED" in your
+- To encourage more proactive subagent use, include phrases like "use PROACTIVELY" or <!-- vale write-good.Passive = NO -->"MUST BE USED"<!-- vale write-good.Passive = YES --> in your
   `description` field in the subagent file.
 
 ## Cost management
@@ -64,7 +64,7 @@
 
 ## Claude plugins
 
-- <https://github.com/NTCoding/claude-skillz> --> VERY INTERESTING
+- <https://github.com/NTCoding/claude-skillz> --> **Interesting**
 - <https://github.com/animalzinc/claude-plugins>
 - [Bokata slicer CC](https://github.com/abrahamvallez/bokata-slicer-cc)
   - Intelligent vertical slicing and feature decomposition for Claude Code using the Hamburger Method and radical
@@ -79,7 +79,7 @@
 - [Awesome Claude Code Sub-Agents](https://github.com/VoltAgent/awesome-claude-code-subagents) - Collection of community
   sub-agent templates
 - [Sub-Agent Examples](https://github.com/wshobson/agents) - Real-world agent configurations
-- [SubAgents.cc](https://www.subagents.cc/) - Sub-agent template generator
+- <!-- vale Vale.Terms = NO -->[SubAgents.cc](https://www.subagents.cc/)<!-- vale Vale.Terms = YES --> - Sub-agent template generator
 
 ## Hooks
 
@@ -96,21 +96,21 @@
 
 - `/doctor`
   - runs a setup checkup that diagnoses installation and configuration issues and can fix them
-  - diagnose any issues you might have with claude files/memory/skils/etc.. it can also help trim down the claude.md to
-    ensure you don't go over the token allowance in a jiffy.
+  - diagnose any issues you might have with Claude files/memory/skills/etc. it can also help trim down the CLAUDE.md to
+    ensure you don't go over the token allowance too fast.
 - `/powerup`
-  - this one was completely new to me. It teaches you Claude Code features through short interactive lessons and
+  - this one was new to me. It teaches you Claude Code features through short interactive lessons and
     animated demos. If you already use Claude Code, just try it. Seriously.
 - `/insights`
   - generates an HTML report analysing how you’ve actually been using Claude Code: your projects, patterns, where things
     go wrong, and features you might want to try. Apparently something worth running every few weeks rather than every
     day.
 - `/advisor`
-  - lets Claude consult a stronger model at key moments. I really like the idea of not paying for maximum reasoning all
+  - lets Claude consult a stronger model at key moments. I really like the idea of not paying for top reasoning all
     the time, but escalating when it actually matters.
 - `/branch`
   - fork the current conversation and try a different approach without losing where you were. Obvious once you know it
-    exists. Very useful.
+    exists. Useful.
 - `/fewer-permission-prompts`
   - analyses the tool calls you’ve repeatedly approved in previous sessions and adjusts your permissions accordingly.
     Small thing, but potentially a *lot* less friction.
@@ -136,8 +136,8 @@
 - Difference between skills and subagents
   - Subagents have their own context window, context prompt and specific tool permissions
   - Skills provide portable expertise that any subagent can use
-- Subagent is not fully loaded from the beginning; its workflow is dynamically loaded on a need-to-use basis, similar to
-  how Claude Skills work. When a Claude Code session begins, only the subagent's name and description are loaded to keep
+- Subagent is not fully loaded from the beginning; its workflow is dynamically loaded on a need-to-use basis, like
+  how Claude Skills work. When a Claude Code session begins, Claude Code loads only the subagent's name and description to keep
   the system efficient. The full functionality and resources are only loaded when a specific task requires that
   subagent's expertise.
   - Skills use **progressive disclosure** to keep Claude efficient. When working on tasks, Claude first scans Skill
@@ -167,7 +167,7 @@
 
 ## Interesting readings
 
-- [Claude Code: What It Is, How It's Different, and Why Non-Technical People Should Use It (Teresa Torres)](https://www.producttalk.org/claude-code-what-it-is-and-how-its-different/)
+- [<!-- vale write-good.TooWordy = NO -->Claude Code: What It Is, How It's Different, and Why Non-Technical People Should Use It<!-- vale write-good.TooWordy = YES --> (Teresa Torres)](https://www.producttalk.org/claude-code-what-it-is-and-how-its-different/)
 - [Playwright Test Agents](https://playwright.dev/docs/test-agents)
 - [Claude Code: Best practices for agentic coding](https://www.anthropic.com/engineering/claude-code-best-practices)
 

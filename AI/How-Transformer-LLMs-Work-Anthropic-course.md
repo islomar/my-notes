@@ -26,14 +26,14 @@
   - 13 video lessons
 - <https://learn.deeplearning.ai/courses/how-transformer-llms-work/>
 - [Community](https://community.deeplearning.ai/c/short-course-q-a/how-transformer-llms-work/501)
-- Jay Alammar and Maarten Grootendorst
+- <!-- vale Dotfiles.Spelling = NO -->Jay Alammar and Maarten Grootendorst<!-- vale Dotfiles.Spelling = YES -->
   - O'Reilly book: "Hands-on Large Language Models"
 
 ## Introduction
 
 - The transformer architecture revolutionized generative AI. In fact, the "GPT" in ChatGPT stands for "Generative
   Pre-Trained Transformer."
-- Originally introduced in the groundbreaking 2017 paper **Attention Is All You Need**, by Ashish Vaswani and others,
+- Originally introduced in the groundbreaking 2017 paper **Attention Is All You Need**, by <!-- vale Dotfiles.Spelling = NO -->Ashish Vaswani<!-- vale Dotfiles.Spelling = YES --> and others,
   transformers were a highly scalable model for machine translation tasks. Variants of this architecture now power
   today’s LLMs such as those from OpenAI, Google, Meta, Cohere, and Anthropic.
 - Original Transformer
@@ -56,21 +56,21 @@
 ![recent history of language ai](How-Transformer-LLMs-Work-Anthropic-course/recent-history-of-language-ai.png)
 
 - Tokenization: process of converting words into pieces
-- Vocabulary: all unique words of tokens contained in several documents
+- Vocabulary: all unique words of tokens contained in a set of documents
   - vocabulary size: number of tokens
   - you can count how often a token appears
 - Bag-of-Words:
   - numerical representation of a text, taking into account the appearance and absence of its tokens in a
     **Vocabulary**.
   - the order is important, it allows to compare texts.
-  - usually the vector representation numbers do not have a direct meaning: vector embeddings.
+  - the vector representation numbers typically do not have a direct meaning: vector embeddings.
 
 ![language as bag of words](How-Transformer-LLMs-Work-Anthropic-course/language-as-bag-of-words.png)
 
 ## Understanding Language Models: (Word) Embeddings
 
 - **Bag-of-Words** does not consider the semantic nature of text
-- **Word2Vec** could capture meaning of words in vector embeddings through _neural networks
+- **Word2Vec** could capture meaning of words in vector embeddings through neural networks
 
 ![vector embeddings](How-Transformer-LLMs-Work-Anthropic-course/vector-embeddings.png)
 
@@ -78,7 +78,7 @@
 - Word2Vec **learning process**:
   - Using these neural networks, Word2Vec generates word embeddings by looking at which other words they tend to appear
     next to in a given sentence. You start by assigning every word in your vocabulary with a **vector embedding**, say,
-    five values for each word is initialized with random values.
+    five values for each word, initialized with random values.
   - Then in every training step, you take pairs of words from training data, and the model attempts to predict whether
     or not they are likely to be neighbors in a sentence.
   - During this training process, Word2Vec learns the relationship between words and distills that information into the
@@ -86,17 +86,17 @@
   - If the two words tend to have the same neighbor, their embeddings will be closer to one another and vice versa.
   - The resulting embeddings capture the **meaning** of words.
 - **Embeddings attempt to capture meaning by representing the properties of words/tokens**.
-  - The number of values or properties that an embedding has is called **number of dimensions** (usually a fixed size,
-    it can be very large)
+  - The **number of dimensions** is the number of values or properties that an embedding has (typically a fixed size,
+    it can be large)
   - You can use these values to get a proxy of the meaning of these words.
-  - In practice, you don't really know what those properties represent, they are done through complex math calculations.
+  - In practice, you don't really know what those properties represent, they come from complex math calculations.
   - You can compare embeddings: how similar o dissimilar each embedding are depends on the training data.
 ![word embeddings](How-Transformer-LLMs-Work-Anthropic-course/word-embeddings.png)
 ![word embeddings 2](How-Transformer-LLMs-Work-Anthropic-course/word-embeddings-2.png)
 ![word embeddings 3](How-Transformer-LLMs-Work-Anthropic-course/word-embeddings-3.png)
-- There are several **types of embeddings**
+- Embeddings come in different **types**
   - Word2Vec is a **Representation Model**: it attempts to represent the text as values.
-- An embedding is generated for each token.
+- The model generates an embedding for each token.
 - You can average the embeddings and get "word embeddings", "sentence embeddings", or "document embeddings".
 ![types of embeddings](How-Transformer-LLMs-Work-Anthropic-course/types-of-embeddings.png)
 
@@ -104,8 +104,8 @@
 
 ![encoding and decoding context](How-Transformer-LLMs-Work-Anthropic-course/encoding-and-decoding-context.png)
 
-- Word2Vec creates static embeddings: the same embedding is generated for the word "bank" regardless of the context.
-- **Recurrent Neural Networks (RNNs)** can be used to model entire sequences.
+- Word2Vec creates static embeddings: it generates the same embedding for the word "bank" regardless of the context.
+- **Recurrent Neural Networks (RNNs)** can model entire sequences.
   - RNN: Recurrent Neural Network
 - Each step in this architecture is **autoregressive**:
   - the output from one pass becomes the input for the next one.
@@ -137,6 +137,7 @@
 - Paper "Attention is all you need" (2017)
   - <https://en.wikipedia.org/wiki/Attention_Is_All_You_Need>
   - [Paper in PDF](https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf)
+  <!-- vale off -->
   - "The name 'Transformer' was picked because Jakob Uszkoreit, one of the paper's authors, liked the sound of that
     word."
   - A key reason for why the architecture is preferred by most modern LLMs is the parallelizability of the architecture
@@ -147,29 +148,32 @@
     token into the embedding.
   - For their 100M-parameter Transformer model, the authors increased the learning rate linearly for the first 4000
     (warmup) steps and decreased it proportionally to inverse square root of the current step number.
-- The Transformer architecture is based solely in **attention**, without the Recurrent Neural Network.
-- Could be trained in parallel which speeds up calculation significantly.
+  <!-- vale on -->
+- The Transformer architecture relies solely on **attention**, without the Recurrent Neural Network.
+- You can train it in parallel, which speeds up calculation a lot.
 - **Self-attention**
+  <!-- vale off -->
   - Self-attention, sometimes called intra-attention is an attention mechanism relating different positions
 of a single sequence in order to compute a representation of the sequence.
+  <!-- vale on -->
   - E.g. attention only in the input sequence.
-- The Transformer Decoder can take any previously generated words and pass it to the masked self-attention.
-  - Intermediate embeddings are generated and passed to another attention network together with the embeddings of the
+- The Transformer Decoder can take any already generated words and pass it to the masked self-attention.
+  - The decoder generates intermediate embeddings and passes them to another attention network together with the embeddings of the
     encoder.
 - It randomly initializes the embeddings
 - The original Transformer serves well to translation tasks but not others like text classification.  
 ![transformers 1](How-Transformer-LLMs-Work-Anthropic-course/transformers-1.png)
 ![transformers 2](How-Transformer-LLMs-Work-Anthropic-course/transformers-2.png)
-- In 2018, a new architecture called **BERT (Bidirectional Encoder Representations from Transformers)** was introduced
-  that could be leveraged for wide variety of tasks.
+- In 2018, Google introduced a new architecture called **BERT (Bidirectional Encoder Representations from Transformers)**,
+  usable for a wide variety of tasks.
   - **Encoder only** architecture, focused on representing language and generating contextual word embeddings.
-  - The input contains an additional token: **CLS or "Classification Token"**, used as a representation for the entire
-    input. ![bert 1](How-Transformer-LLMs-Work-Anthropic-course/bert-1.png)
-    ![bert 2](How-Transformer-LLMs-Work-Anthropic-course/bert-2.png)
+  - The input contains an extra token: **CLS or "Classification Token"**, used as a representation for the entire
+    input. ![BERT 1](How-Transformer-LLMs-Work-Anthropic-course/bert-1.png)
+    ![BERT 2](How-Transformer-LLMs-Work-Anthropic-course/bert-2.png)
     ![training steps](How-Transformer-LLMs-Work-Anthropic-course/training-steps.png)
 - **Generative models** use a different architecture.
   - Randomly initialized embeddings.
-  - The input is passed to the **Decoders only**, as generative models tend to only stack decoders.
+  - The input goes to the **Decoders only**, as generative models tend to only stack decoders.
   - One of the first implementations was GPT
 ![transformer models](How-Transformer-LLMs-Work-Anthropic-course/transformer-models.png)
 - **Context Length**
@@ -201,18 +205,18 @@ of a single sequence in order to compute a representation of the sequence.
 - Break down the text into smaller pieces
 - Embeddings: turn tokens into numeric representations
   - Embeddings are static and created independently of every other token.
-- These embeddings are passed to the Language Model and converted into **Contextualized Embeddings**  
-  - There is one contextualized embedding per token, but ALL other tokens have been considered to generate it.
+- These embeddings go to the Language Model, which converts them into **Contextualized Embeddings**  
+  - Each token gets one contextualized embedding, but the model considers ALL other tokens to generate it.
 - Tokens can be words or parts of a word. It's necessary because tokenizers have a limited number of tokens or
   **vocabulary**
-- Each token has a fixed ID which is used to represent the token and it's fed to the Language Model to generate the
+- Each token has a fixed ID that represents the token and it's fed to the Language Model to generate the
   token embedding.
-- The output of the Language Model is an output Token ID, which is decoded to represent an actual token or word.
+- The output of the Language Model is an output Token ID, which the tokenizer decodes into an actual token or word.
   ![tokenizers 1](How-Transformer-LLMs-Work-Anthropic-course/tokenizers-1.png)
 - A helpful rule of thumb is that one token generally corresponds to ~4 characters of text for common English text. This
   translates to roughly ¾ of a word (so 100 tokens ~= 75 words). -`SEP`: separation token, it signifies the end of a
   sentence.
-- **Trade-off**: the larger the vocabulary, the more embeddings need to be calculated.
+- **Trade-off**: the larger the vocabulary, the more embeddings the model needs to calculate.
 
 ## Architectural Overview
 
@@ -228,7 +232,7 @@ of a single sequence in order to compute a representation of the sequence.
   - You can choose the top scoring token but there are other options.
   - *Greedy decoding*: when temperature is 0, you always choose the top scoring token.
   - Other methods
-    - Choose top_p
+    - Choose `top_p`
     - Add randomness (temperature > 0)
 ![architectural overview 1](How-Transformer-LLMs-Work-Anthropic-course/architectural-overview-1.png)
 - Transformers process all their input tokens in parallel; that parallelization makes it time efficient.
@@ -236,7 +240,7 @@ of a single sequence in order to compute a representation of the sequence.
 - Once we generate our first output token, now we feed that entire prompt with the token that we've generated into the
   transformer again. It's a **loop**.
 - **KV caching**: during the previous loop, we cache the calculation for those tokens before the next one to calculate.
-- **Time to first token**: how long the model takes to process the input sequence in order to generate the first token.
+- **Time to first token**: how long the model takes to process the input sequence to generate the first token.
   - The process to generate the next one is slightly different (with the previous caching mentioned)
 ![architectural overview 2](How-Transformer-LLMs-Work-Anthropic-course/architectural-overview-2.png)
 
@@ -267,9 +271,9 @@ of a single sequence in order to compute a representation of the sequence.
 ![self attention 2](How-Transformer-LLMs-Work-Anthropic-course/self-attention-2.png)
 - [Ring Attention Explained](https://coconut-mode.com/posts/ring-attention)
 - Second step: **Combining information** from the relevant tokens
-  - it is done using the values vectors associated with each of these tokens
+  - it uses the values vectors associated with each of these tokens
 ![self attention 3](How-Transformer-LLMs-Work-Anthropic-course/self-attention-3.png)
-- The same operation happens **in parallel** in multiple attention heads.
+- The same operation happens **in parallel** across attention heads.
   - Each Attention Head has its own set of queries, values, weight matrices, etc.
 - We first split the information into heads
 ![self attention 4](How-Transformer-LLMs-Work-Anthropic-course/self-attention-4.png)
@@ -287,7 +291,7 @@ of a single sequence in order to compute a representation of the sequence.
 - [Ring Attention](https://coconut-mode.com/posts/ring-attention)
   - It enables enlarging the context
   - We can divide up attention calculation across the sequence dimension into chunks.
-  - we can map the divided up attention calculation on multiple GPUs and orchestrate the computation in a way that adds
+  - we can map the divided up attention calculation across GPUs and orchestrate the computation in a way that adds
     minimal overhead, by cleverly overlapping communication and computation.
 - Paper "The Llama 3 Herd of Models" (November 2024)
   - <https://ai.meta.com/research/publications/the-llama-3-herd-of-models/>
@@ -307,7 +311,7 @@ of a single sequence in order to compute a representation of the sequence.
 
 ## Recent improvements
 
-- Original Transformers had both an Encoder and a Decoder. Current ones have mostly only a Decoder (no Encoder).
+- Original Transformers had both an Encoder and a Decoder. Most current ones have only a Decoder (no Encoder).
 - Transformer decoder architecture from 2017:
 ![transformer decoders comparison](How-Transformer-LLMs-Work-Anthropic-course/transformer-decoders-comparison.png)
 - Efficient organization of training data requires specific positional encoding properties.
@@ -317,8 +321,8 @@ of a single sequence in order to compute a representation of the sequence.
 
 ## Mixture of Experts (MoE)
 
-- It uses multiple sub-modules to improve the quality of LLMs.
-- In each layer you have multiple sub-neural networks, ech one we all "an expert", and then a **router** in each layer
+- It uses sub-modules to improve the quality of LLMs.
+- In each layer you have a set of sub-neural networks, each one we call "an expert", and then a **router** in each layer
   that decides which expert should process this token or this vector (it creates probability scores).
   - The router is a FFNN itself, like the experts.
 - [A Visual Guide to Mixture of Experts (MoE)](https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts)
@@ -334,22 +338,22 @@ of a single sequence in order to compute a representation of the sequence.
   further to capture more complex relationships in the data.
 - Expert = FFNN
 - The MoE replaces **the dense layers**
-  - The FFNN in a traditional Transformer is called a dense model since all parameters (its weights and biases) are
-    activated. Nothing is left behind and everything is used to calculate the output.
+  - The FFNN in a traditional Transformer counts as a dense model since it activates all parameters (its weights and biases).
+    It leaves nothing behind and uses everything to calculate the output.
     ![dense neural network](How-Transformer-LLMs-Work-Anthropic-course/dense-neural-network.png)
 - Sparse Model = MoE layer
-![moe layer](How-Transformer-LLMs-Work-Anthropic-course/moe-layer.png)
-![moe layer 2](How-Transformer-LLMs-Work-Anthropic-course/moe-layer-2.png)
-- All experts are loaded despite only using one of them
+![MoE layer](How-Transformer-LLMs-Work-Anthropic-course/moe-layer.png)
+![MoE layer 2](How-Transformer-LLMs-Work-Anthropic-course/moe-layer-2.png)
+- The model loads all experts despite only using one of them
 - Sparse parameters
 ![sparse parameters](How-Transformer-LLMs-Work-Anthropic-course/sparse-parameters.png)
 - Active parameters: only those used
 ![active parameters](How-Transformer-LLMs-Work-Anthropic-course/active-parameters.png)
 - Example: Mistral 8x7B
   - 8 experts, each with 7B parameters
-  - The largest number of parameters can be found in the Attention mechanism
+  - The Attention mechanism holds the largest number of parameters
 ![example mistral model](How-Transformer-LLMs-Work-Anthropic-course/example-mistral-model.png)
-![pros and cons moe](How-Transformer-LLMs-Work-Anthropic-course/pros-and-cons-moe.png)
+![pros and cons MoE](How-Transformer-LLMs-Work-Anthropic-course/pros-and-cons-moe.png)
 
 ## Further readings
 

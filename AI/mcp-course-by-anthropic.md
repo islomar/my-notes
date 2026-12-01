@@ -19,8 +19,8 @@
 
 # MCP: Build Rich-Context AI Apps with Anthropic
 
-- Instructor: Elie Schoppik
-- Contributor: Hawraa Salami
+- Instructor: <!-- vale Dotfiles.Spelling = NO -->Elie Schoppik<!-- vale Dotfiles.Spelling = YES -->
+- Contributor: <!-- vale Dotfiles.Spelling = NO -->Hawraa Salami<!-- vale Dotfiles.Spelling = YES -->
 - <https://www.deeplearning.ai/short-courses/mcp-build-rich-context-ai-apps-with-anthropic/>
 - 1 h 38 min
 - 11 video lessons
@@ -28,17 +28,17 @@
 
 ## Lesson 1: Why MCP
 
-- MCP was launched by Anthropic in November of 2024.
+- Anthropic launched MCP in November of 2024.
 - Models are only as good as the **context** given to them.
 - Open source protocol: it standardizes how AI applications interact with external systems.
 - **LSP** ([Language Server Protocol](https://microsoft.github.io/language-server-protocol/), based on JSON RPC): it
   standardizes how IDEs interact with language-specific tools.
-- MCP servers are reusable by various AI applications.
+- MCP servers are reusable across AI applications.
 - MPC servers provide tool schemas plus functions already defined for you.
 
 ## Lesson 2: MCP Architecture
 
-- Notifications can be sent both ways.
+- Notifications go both ways.
 - MCP Transports
     1. For servers running locally: **stdio**
     2. For remote servers:
@@ -47,12 +47,12 @@
         - Streamable HTTP
             - It allows both stateful and stateless connections
             - HTTP or SSE
-            - It is recommended. By default, it starts with stateless communication.
+            - The recommended option. By default, it starts with stateless communication.
 
 ## Lesson 3: Chatbot example
 
 - <https://s172-29-127-134p8888.lab-aws-production.deeplearning.ai/doc/tree/L3>
-- [Guide on how to implement tool use](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview#how-to-implement-tool-use)
+- [<!-- vale write-good.TooWordy = NO -->Guide on how to implement tool use<!-- vale write-good.TooWordy = YES -->](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview#how-to-implement-tool-use)
 - The code is in
   [L3_Chatbot_Example_MCP_Anthropic_course.ipynb](./mcp-course-by-anthropic/L3_Chatbot_Example_MCP_Anthropic_course.ipynb)
 
@@ -94,15 +94,15 @@ npx @modelcontextprotocol/inspector uv run research_server.py
 - ... and has the following attributes:
   - session (of type ClientSession)
   - `anthropic`: Anthropic
-  - available_tools
+  - `available_tools`
 - In `connect_to_server_and_run`, the client launches the server and requests the list of tools that the server provides
-  (through the client session). The tool definitions are stored in the variable available_tools and are passed in to the
+  (through the client session). The client stores the tool definitions in the variable `available_tools` and passes them to the
   LLM in `process_query`.
 
 ![L5 MCP Client diagram](mcp-course-by-anthropic/L5_MCP_Client_diagram.png)
 
-In `process_query`, when the LLM decides it requires a tool to be executed, the client session sends to the server the
-tool call request. **The returned response is passed in to the LLM**.
+In `process_query`, when the LLM decides it needs a tool, the client session sends the server the
+tool call request. **The client passes the returned response to the LLM**.
 
 ![L5 MCP Client calls to MCP Server](mcp-course-by-anthropic/L5_MCP_Client_calls_to_MCP_Server.png)
 
@@ -118,7 +118,7 @@ uv run mcp_chatbot.py
 - Other resources
   - [Quick Start for Client Developers](https://modelcontextprotocol.io/quickstart/client)
   - [Writing MCP client](https://github.com/modelcontextprotocol/python-sdk/blob/main/examples/clients/simple-chatbot/mcp_simple_chatbot/main.py)  
-  - Another mcp chatbot example
+  - Another MCP chatbot example
 
 ## Lesson 6: Connecting the MCP Chatbot to Reference Servers
 
@@ -129,12 +129,12 @@ uv run mcp_chatbot.py
 - We create a JSON file (`server_config.json`) with all the MCP server configuration needed to connect to the MCP
   Servers.
 
-![L6 Connect to multiple MCP Servers](mcp-course-by-anthropic/L6_Connect_to_multiple_MCP_Servers.png)
+![L6 Connect to MCP Servers](mcp-course-by-anthropic/L6_Connect_to_multiple_MCP_Servers.png)
 
 ## Lesson 7: Adding Prompt & Resource Features
 
 - [Code example](mcp-course-by-anthropic/L7_Adding_Prompt_and_Resource_features.ipynb)
-- Resources are read-only data that an MCP server can expose to the LLM application. Resources are similar to GET
+- Resources: read-only data that an MCP server can expose to the LLM application. They resemble GET
   endpoints in a REST API - they provide data but shouldn't perform significant computation or have side effects.
 
 ## Lesson 8: Configuring Servers for Claude Desktop
