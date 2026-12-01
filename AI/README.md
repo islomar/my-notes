@@ -69,11 +69,11 @@
 - <https://github.com/eferro/skill-factory>
   - [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
   - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
-  - [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+  - [`/mutation-testing`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
   - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
   - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture)  
   - [`/refactoring`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/refactoring)
-  - [`/ce-retro](https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/output_skills/ai/ce-retro/SKILL.md)
+  - [`/ce-retro`](https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/output_skills/ai/ce-retro/SKILL.md)
 - <https://www.skills.sh/>
 - <https://www.skills.sh/vercel-labs/skills/find-skills>
 - <https://github.com/AminBlg/SimpleEnglish>
@@ -142,12 +142,12 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 ### Skills for testing
 
 - [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
-- [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+- [`/mutation-testing`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
 
 ### Skills for refactoring
 
 - [`/refactoring`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/refactoring)
-- [`/improve-codebase-architecture](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
+- [`/improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
 
 ### Skills for TDD
 
@@ -157,7 +157,7 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 ### Skills for learning
 
 - <https://github.com/mattpocock/skills/tree/main/skills/engineering/retro>
-- [`/ce-retro](<https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/>
+- [`/ce-retro`](https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/output_skills/ai/ce-retro/SKILL.md)
 
 ### Skills for SW design
 

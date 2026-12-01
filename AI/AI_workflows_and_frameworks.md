@@ -68,7 +68,7 @@
     - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
 - **5. Make the easy change** (~1.5 days)
   - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
-  - [`/mutation-testing](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+  - [`/mutation-testing`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
 - **6. Learn in production** (days 3-5)
   - Let production decide what's next.
 
