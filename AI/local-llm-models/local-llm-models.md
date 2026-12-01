@@ -12,7 +12,7 @@
   - [General](#general)
   - [Options](#options)
   - [Ollama vs LM Studio vs Docker](#ollama-vs-lm-studio-vs-docker)
-    - [1. Usually, the intelligence comes from the model, not the inferer](#1-usually-the-intelligence-comes-from-the-model-not-the-inferer)
+    - [1. The intelligence comes from the model more than from the inferer](#1-the-intelligence-comes-from-the-model-more-than-from-the-inferer)
     - [2. LM Studio is essentially a laboratory/workbench](#2-lm-studio-is-essentially-a-laboratoryworkbench)
     - [3. Ollama feels more like a developer service](#3-ollama-feels-more-like-a-developer-service)
     - [4. Docker by itself is NOT an LLM inferer](#4-docker-by-itself-is-not-an-llm-inferer)
@@ -29,7 +29,7 @@
     - [4. Quantization is another major difference](#4-quantization-is-another-major-difference)
     - [5. MLX is a rather different beast](#5-mlx-is-a-rather-different-beast)
     - [6. Then where does Ollama fit?](#6-then-where-does-ollama-fit)
-    - [7. Direct llama.cpp vs Ollama is therefore an interesting choice](#7-direct-llamacpp-vs-ollama-is-therefore-an-interesting-choice)
+    - [7. Direct llama.cpp vs Ollama is an interesting choice](#7-direct-llamacpp-vs-ollama-is-an-interesting-choice)
     - [8. Docker Model Runner is another layer again](#8-docker-model-runner-is-another-layer-again)
     - [9. What actually changes your tokens/sec?](#9-what-actually-changes-your-tokenssec)
     - [10. Latency and throughput are NOT the same thing](#10-latency-and-throughput-are-not-the-same-thing)
@@ -70,10 +70,10 @@ Slimbook Executive, Ubuntu 24.04. Checked on 2026-10-04.
 - **Dense 14B at Q4:** a few tok/s. Too slow for interactive use.
 - **Dense 32B+:** loads in RAM, but runs at about 1–3 tok/s.
 
-Models of about 3–4B parameters at Q4 quantization would run fully on the GPU. Larger models will be split between GPU
+Models of about 3–4B parameters at Q4 quantization would run fully on the GPU. Larger models will split between GPU
 and CPU and run noticeably slower.
 
-Only Qwen3-30B-A3B is measured. The other speed figures are estimates.
+Only the Qwen3-30B-A3B speed comes from a measurement. The other speed figures are estimates.
 
 CPU speed ceiling: each generated token reads all active weights from RAM once. Max tok/s ≈ 51 GB/s ÷ active weight
 size. Real throughput is about 50–70% of that.
@@ -164,7 +164,7 @@ Check: `findmnt /usr/share/ollama/.ollama/models` and `ollama list`.
 - <https://chatgpt.com/g/g-p-6771a6b3ecac819188c21ea367c0e8cb/c/6ab019b4-4c60-83ed-b652-860299874c53>
 - <https://www.reddit.com/r/LocalLLM/comments/1u4mrz0/laptop_recommendations_for_local_llm_use/>
 - [Extract about local LLM models from AI Community of Practice](./extract-ai-community-of-practice-about-local-llm-models.md)
-- **VRAM (Video RAM)** provides ultra-high-speed, dedicated workspace exclusively for a discrete graphics card, while
+- **VRAM (Video RAM)** provides ultra-high-speed, dedicated workspace for a discrete graphics card, while
   **unified memory** creates a single shared pool accessed instantly by both the CPU and GPU without data copying.
 - [IA Local Ahora Va 6x Más Rápida en tu PC](https://www.youtube.com/watch?v=LCmHSO6tqME)
   - Un modelo de 125.000 millones de parámetros corre a **94 tokens por segundo** usando **Strata** en un PC Ryzen 5
@@ -191,7 +191,7 @@ Check: `findmnt /usr/share/ollama/.ollama/models` and `ollama list`.
 
 - `model weights → inference engine → model server/runtime → your application`
 
-Yes. The terminology is slightly confusing because **“LLM inferer” mixes several different layers**.
+Yes. The terminology is slightly confusing because **“LLM inferer” mixes different layers**.
 
 A useful mental model is:
 
@@ -224,7 +224,7 @@ Runner is now much more than simply “put an LLM inside a container”: it dire
 
 The important question is what actually changes when you switch between them.
 
-### 1. Usually, the intelligence comes from the model, not the inferer
+### 1. The intelligence comes from the model more than from the inferer
 
 Suppose you run exactly:
 
@@ -252,7 +252,7 @@ That's because the runtime can change things like:
 
 So:
 
-> **Model choice has a huge effect on answer quality. Runtime choice usually has a much smaller effect on answer
+> **Model choice has a large effect on answer quality. Runtime choice typically has a much smaller effect on answer
 > quality, but potentially a large effect on speed, RAM/VRAM usage, compatibility and developer experience.**
 
 That's probably the single most important distinction.
@@ -311,7 +311,7 @@ My application
 
 It's particularly attractive when you don't care much about the machinery underneath.
 
-Conceptually it's similar to Docker:
+Conceptually it's like Docker:
 
 ```bash
 docker run postgres
@@ -363,7 +363,7 @@ Docker
            └── Qwen
 ```
 
-In all of these, **Docker isn't performing inference**. It's merely running the software that does.
+In all these, **Docker isn't performing inference**. It's merely running the software that does.
 
 That's the traditional approach.
 
@@ -486,7 +486,7 @@ For your Ubuntu development machine, I'd split the use cases like this:
 
 **Ollama → my default choice for developing applications.**
 
-It has very little friction:
+It has little friction:
 
 ```text
 ollama pull model
@@ -532,7 +532,7 @@ without requiring developers to separately install and configure Ollama.
 
 There's one architectural consequence here that I think is **much more important than which of these three you select**.
 
-If you're developing an application around local LLMs, I'd make the application largely unaware of Ollama/LM
+If you're developing an application around local LLMs, I'd keep the application unaware of Ollama/LM
 Studio/Docker:
 
 ```text
@@ -624,9 +624,9 @@ The most significant technical distinction is really **llama.cpp vs vLLM**.
 
 ### 1. llama.cpp: squeeze a model efficiently onto almost anything
 
-llama.cpp is an extremely portable C/C++ inference engine.
+llama.cpp is a highly portable C/C++ inference engine.
 
-It supports a remarkably broad collection of hardware:
+It supports a broad collection of hardware:
 
 ```text
 CPU
@@ -673,7 +673,7 @@ Q3_K_M    ↓
 Q2_K      tiny
 ```
 
-llama.cpp supports weight quantization ranging from very low-bit representations through 8-bit and full precision.
+llama.cpp supports weight quantization ranging from low-bit representations through 8-bit and full precision.
 [GitHub](https://github.com/ollama/ollama/issues/11247?utm_source=chatgpt.com)
 
 This is why you often see:
@@ -682,11 +682,11 @@ This is why you often see:
 Qwen3-32B-Q4_K_M.gguf
 ```
 
-The huge advantage is:
+The main advantage is:
 
 > You can sometimes run a model that theoretically shouldn't fit comfortably on your hardware.
 
-And perhaps accept a relatively small quality reduction.
+And perhaps accept a small quality reduction.
 
 #### It isn't merely a toy single-user engine anymore
 
@@ -700,7 +700,7 @@ That's outdated.
 `llama-server` now supports:
 
 - parallel decoding
-- multiple users
+- concurrent users
 - continuous/dynamic batching
 - speculative decoding
 - embeddings
@@ -709,7 +709,7 @@ That's outdated.
 - multimodal models
 - OpenAI-compatible APIs
 
-Continuous batching is enabled by default in its server.
+Its server enables continuous batching by default.
 [GitHub](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?utm_source=chatgpt.com)
 
 This means llama.cpp can absolutely serve applications.
@@ -750,13 +750,13 @@ and becomes:
 
 > How many tokens can this GPU generate across all users per second?
 
-That's what vLLM is designed around.
+vLLM's design centres on that.
 
 It supports things such as **continuous batching, chunked prefill, prefix caching, PagedAttention, optimized CUDA/HIP
-execution, speculative decoding and multiple forms of distributed parallelism**.
+execution, speculative decoding and different forms of distributed parallelism**.
 [vLLM](https://docs.vllm.ai/en/latest/?utm_source=chatgpt.com)
 
-For example, suppose three requests share a huge system prompt:
+For example, suppose three requests share a long system prompt:
 
 ```text
 Request A:
@@ -769,10 +769,9 @@ Request C:
 [10,000 token system prompt] + "Question C"
 ```
 
-vLLM can use prefix caching so that computation associated with identical prefixes can be reused rather than needlessly
-recomputed. [vLLM](https://docs.vllm.ai/en/latest/design/prefix_caching/?utm_source=chatgpt.com)
+vLLM can use prefix caching to reuse the computation for identical prefixes instead of recomputing it. [vLLM](https://docs.vllm.ai/en/latest/design/prefix_caching/?utm_source=chatgpt.com)
 
-This becomes very relevant for agents because you frequently have:
+This matters for agents because you frequently have:
 
 ```text
 same system prompt
@@ -878,7 +877,7 @@ same sampling parameters
 
 and then change only the engine.
 
-vLLM now supports a substantial range of quantisation schemes too—FP8, INT8, INT4, AWQ, GPTQ, GGUF and others—so the
+vLLM now supports a wide range of quantisation schemes too—FP8, INT8, INT4, AWQ, GPTQ, GGUF and others—so the
 historical “llama.cpp = quantized, vLLM = full precision” distinction isn't really valid anymore.
 [vLLM](https://docs.vllm.ai/en/latest/?utm_source=chatgpt.com)
 
@@ -908,9 +907,9 @@ There's no conventional:
 
 boundary.
 
-That's a very attractive architecture for large models.
+That's an attractive architecture for large models.
 
-A Mac with 64 or 128 GB unified memory can therefore run models that would otherwise require enormous discrete-GPU VRAM.
+A Mac with 64 or 128 GB unified memory can run models that would otherwise require enormous discrete-GPU VRAM.
 
 `mlx-lm` provides generation, quantisation, Hugging Face integration and even fine-tuning specifically on Apple Silicon.
 [GitHub](https://github.com/ml-explore/mlx-lm?pubDate=20260614\&utm_source=chatgpt.com)
@@ -923,7 +922,7 @@ MLX-LM
 
 rather than automatically using llama.cpp.
 
-For your Ubuntu environment, however, **MLX-LM isn't the relevant standalone choice**; I'd concentrate primarily on
+For your Ubuntu environment, though, **MLX-LM isn't the relevant standalone choice**; I'd concentrate primarily on
 llama.cpp/Ollama versus vLLM. [GitHub](https://github.com/ml-explore/mlx-lm?pubDate=20260614\&utm_source=chatgpt.com)
 
 ---
@@ -990,7 +989,7 @@ compatibility and improved NVIDIA performance while enabling Vulkan acceleration
 
 ---
 
-### 7. Direct llama.cpp vs Ollama is therefore an interesting choice
+### 7. Direct llama.cpp vs Ollama is an interesting choice
 
 Suppose both ultimately execute through llama.cpp:
 
@@ -1004,7 +1003,7 @@ versus:
 My app → llama-server → GPU
 ```
 
-Why eliminate Ollama?
+Why drop Ollama?
 
 **Control.**
 
@@ -1131,7 +1130,7 @@ Changing:
 Ollama → direct llama.cpp
 ```
 
-may make relatively little difference.
+may make little difference.
 
 Changing:
 
@@ -1217,7 +1216,7 @@ That is where I'd start.
 
 You get almost all the benefits of llama.cpp without exposing all its configuration complexity.
 
-For **squeezing the maximum out of your own machine**:
+For **squeezing the most out of your own machine**:
 
 ```text
 direct llama.cpp
@@ -1228,7 +1227,7 @@ Especially if you're experimenting with:
 - models barely fitting RAM/VRAM
 - different GGUF quantizations
 - GPU/CPU splitting
-- huge contexts
+- long contexts
 - speculative decoding
 - detailed performance tuning
 
@@ -1240,7 +1239,7 @@ vLLM
 
 especially with one or more serious GPUs.
 
-Its current feature set includes continuous batching, prefix caching, PagedAttention, multiple quantisation formats,
+Its current feature set includes continuous batching, prefix caching, PagedAttention, a range of quantisation formats,
 speculative decoding and extensive parallel/distributed inference.
 [vLLM](https://docs.vllm.ai/en/latest/?utm_source=chatgpt.com)
 
@@ -1328,7 +1327,7 @@ vLLM
 without changing your domain/application code.
 
 The benchmark I'd actually run before making the choice is **same model + same quantization + same prompt**, and measure
-**time-to-first-token, generation tokens/sec, prompt-processing tokens/sec, RAM/VRAM consumption, and aggregate
+**time-to-first-token, generation tokens/sec, prompt-processing tokens/sec, RAM/VRAM consumption, and total
 throughput at 1, 4 and 16 concurrent requests**. That would tell you vastly more than generic online “Ollama vs vLLM”
 benchmarks.
 
@@ -1363,4 +1362,4 @@ often *more consequential* than choosing Ollama versus llama.cpp, because it det
       - continuous batching
     - model size
       - models can be too large to fit in memory
-      - MLX can distribute the model in multiple machines (distributed inference)
+      - MLX can distribute the model across machines (distributed inference)

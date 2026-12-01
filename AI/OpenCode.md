@@ -14,7 +14,7 @@
   extension.
 - Use cases:
   - A **model-agnostic coding harness** that can sit on top of cloud APIs or local models.
-  - OpenCode is being considered alongside Pi and Codex as a harness.
+  - Harness candidates: OpenCode, Pi and Codex.
   - Hybrid setup: use a stronger model for planning/reasoning and a cheap/local model for constrained tasks. That’s
     exactly the kind of experiment OpenCode is well suited to.
   - Some people appear to use OpenCode as their normal interface.
