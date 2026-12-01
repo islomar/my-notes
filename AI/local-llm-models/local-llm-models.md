@@ -10,6 +10,7 @@
     - [Pending](#pending)
     - [Ollama model storage](#ollama-model-storage)
   - [General](#general)
+  - [Options](#options)
   - [Ollama vs LM Studio vs Docker](#ollama-vs-lm-studio-vs-docker)
     - [1. Usually, the intelligence comes from the model, not the inferer](#1-usually-the-intelligence-comes-from-the-model-not-the-inferer)
     - [2. LM Studio is essentially a laboratory/workbench](#2-lm-studio-is-essentially-a-laboratoryworkbench)
@@ -175,6 +176,16 @@ Check: `findmnt /usr/share/ollama/.ollama/models` and `ollama list`.
   - Strata corre ~5x más rápido con 12 GB de gráfica
 - Los modelos `gemma` tienden a estar pensados para ser ejecutados en máquinas no muy potentes (es de Google)
   - <https://deepmind.google/models/gemma/>
+
+## Options
+
+- <https://thinkingmachines.ai/news/inkling-2-mini/>
+  - <https://bsky.app/profile/timkellogg.me/post/3n2rhk7nwek2g>
+- Qwen 3.x
+- Gemma 4
+- GPT-OSS
+- Mistral Small/Medium/Large
+- DeepSeek & GLM families
 
 ## Ollama vs LM Studio vs Docker
 

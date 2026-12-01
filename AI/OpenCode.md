@@ -3,6 +3,7 @@
 **Table of Contents** *generated with [DocToc](https://github.com/thlorenz/doctoc)*
 
 - [OpenCode](#opencode)
+  - [People using it](#people-using-it)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -115,3 +116,7 @@
         }
     }
     ```
+
+## People using it
+
+- <https://lnkd.in/p/eWYErvrA>

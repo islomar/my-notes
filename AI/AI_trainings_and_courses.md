@@ -12,6 +12,22 @@
 
 ## Free
 
+- Agentic AI on AWS
+  - <https://lnkd.in/p/eK8Djrr9>
+  1. Getting started with AgentCore: Build an end-to-end use case with Amazon Bedrock AgentCore. (3 hours, Advanced)
+  <https://lnkd.in/d-ZnPzYB>
+  2. Building AI Agents with Strands SDK: From simple loops to multi-agent swarms. (2 hours, Foundational)
+  <https://lnkd.in/dmx2VaUf>
+  3. Building with Amazon Bedrock: Claude Code, Kiro, AgentCore, Strands Agents, RAG, MCP, and more. (4 hours, Intermediate)
+  <https://lnkd.in/dhwdZx7B>
+  4. Claude Code on Amazon Bedrock: Learn to scale Claude Code deployments and improve team development workflows. (3 hours, Advanced)
+  <https://lnkd.in/dUjHkZ-m>
+  5. Once Upon Agentic AI: A Developer's Epic Journey: Learn agent orchestration with the Strands framework. (3 hours, Advanced)
+  <https://lnkd.in/dd2vvDqK>
+  6. Storytelling-based AI-powered insights with AWS Quick: Explore AI-powered data insights and automation. (3 hours, Foundational)
+  <https://lnkd.in/dRvRiMCe>
+  7. Building and scaling Agentic AI workflows: Implement agentic patterns using Amazon Bedrock, Step Functions, and Lambda. (2 hours, Advanced)
+  <https://lnkd.in/dpZeEWTd>
 - [GEAR](https://developers.google.com/program/gear)- Google Developer Program
   - Build High-Performance Multi-Agent Systems
   - Deploy Production-Ready Agents
@@ -33,4 +49,6 @@
 - [Acceptance Testing: BDD From Stories to Executable Specifications](https://courses.cd.training/courses/atdd-from-stories-to-executable-specifications-team?coupon=atdd30)
 - [Software Factories for Real Engineers](https://www.aihero.dev/cohorts/software-factories-for-real-engineers-xdy1m)  
 - [AI Coding Crash Course](https://www.aihero.dev/workshops/ai-coding-crash-course), by Matt Pocock
+  - 199 € (from 299€)
 - [Build a Software Factory: Hands-off agentic coding for experienced engineers](https://maven.com/lean-software-production/hands-off-agentic-coding)
+- [JetBrains Academy - Hyperskill](https://hyperskill.org/pricing)

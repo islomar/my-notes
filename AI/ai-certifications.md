@@ -47,6 +47,7 @@
 
 ### Other resources
 
+- [Claude Certified Architect – Professional (CCAR-P) Exam Prep](https://github.com/anuragsirish/claude-certified-architect-prep)
 - [LinkedIn post about Claude Certified Architect resources](https://lnkd.in/p/epHDzMqJ)
 - [The Claude certification exams: an honest review](https://www.linkedin.com/pulse/claude-certification-exams-honest-review-matthew-purcell-byo2e/)
 - [CCDV-F: Claude Certified Developer Foundations Exam and How I prepared for it](https://medium.com/@sridharcloud/ccdv-f-claude-certified-developer-foundations-exam-and-how-i-prepared-for-it-c25dda15ba1a)

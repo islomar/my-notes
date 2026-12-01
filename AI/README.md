@@ -8,6 +8,7 @@
   - [Language](#language)
   - [List of interesting MCPs](#list-of-interesting-mcps)
   - [List of interesting skills or plugins](#list-of-interesting-skills-or-plugins)
+    - [Code review skills](#code-review-skills)
     - [How to install a skill](#how-to-install-a-skill)
     - [How to update a skill](#how-to-update-a-skill)
   - [AI and Product Management](#ai-and-product-management)
@@ -106,24 +107,13 @@
 - [Claude Code Sessions](https://github.com/apappascs/claude-code-sessions)
   - Session intelligence for Claude Code
   - Search, analyze, and manage evry session across all your projects
-- <https://www.eferro.net/2026/11/building-got-cheap-complexity-didnt.html>
-  - `grill-me` (mattpocock)
-    - "I asked for exactly that format: one question, a few options, I pick or I write my own answer."
-  - Converge
-    - (using both "complexity-review" and "hamburger-method") "find which points add a lot of complexity at the start, how we could solve them, and a much simpler approach".
-    - [`complexity-review`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/complexity-review) (eferro)
-    - [`hamburger-method`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/hamburger-method) (eferro)
-  - Make the change easy
-    - "Take to look at the current architecture of the service and prepare it for the feature"
-      - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
-      - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
-  - Make the easy change
-    - [`small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
-  - `xx` (eferro)
-  - `xx` (eferro)
 
 ![My overlapping skills: to be fixed](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
+
+### Code review skills
+
+- <https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md>
 
 ### How to install a skill
 
