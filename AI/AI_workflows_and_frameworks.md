@@ -51,15 +51,15 @@
 - <https://www.eferro.net/2026/11/building-got-cheap-complexity-didnt.html>
 - `grill-me` (mattpocock)
   - "I asked for exactly that format: one question, a few options, I pick or I write my own answer."
-- Converge
+- **Converge**
   - (using both "complexity-review" and "hamburger-method") "find which points add a lot of complexity at the start, how we could solve them, and a much simpler approach".
   - [`complexity-review`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/complexity-review) (eferro)
   - [`hamburger-method`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/hamburger-method) (eferro)
-- Make the change easy
+- **Make the change easy**
   - "Take to look at the current architecture of the service and prepare it for the feature"
     - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
     - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture) (eferro)
-- Make the easy change
+- **Make the easy change**
   - [`small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
 
 #### Real-world feature build with Claude Code: every step explained (Matt Pocock)
