@@ -33,7 +33,7 @@
     - [8. Docker Model Runner is another layer again](#8-docker-model-runner-is-another-layer-again)
     - [9. What actually changes your tokens/sec?](#9-what-actually-changes-your-tokenssec)
     - [10. Latency and throughput are NOT the same thing](#10-latency-and-throughput-are-not-the-same-thing)
-    - [11. So which would I choose?](#11-so-which-would-i-choose)
+    - [11. Which would I choose?](#11-which-would-i-choose)
     - [The recommendation I'd make for you](#the-recommendation-id-make-for-you)
   - [Local agentic AI on Mac](#local-agentic-ai-on-mac)
 
@@ -276,7 +276,7 @@ http://localhost:1234/v1
 using an ordinary OpenAI client.
 [LM Studio](https://lmstudio.ai/docs/developer/openai-compat?trk=public_post_comment-text\&utm_source=chatgpt.com)
 
-So I'd characterise it as:
+I'd characterise it as:
 
 > **“I want to play with local models and understand what works.”**
 
@@ -462,7 +462,7 @@ Stable Diffusion etc.
 Docker itself recommends `llama.cpp` for resource-efficient local development and vLLM where throughput matters.
 [Docker Documentation](https://docs.docker.com/ai/model-runner/?utm_source=chatgpt.com)
 
-So there's another subtle distinction:
+Another subtle distinction:
 
 ```text
 Docker Model Runner
@@ -561,7 +561,7 @@ and can talk about **tokens/sec, VRAM, batching, quantization and production sui
 
 ## Ollama vs llama.cpp vs vLLM vs MLX vs Docker Model Runner
 
-There is a much more useful way to think about this than simply “Ollama vs vLLM”.
+A much more useful way to think about this than simply “Ollama vs vLLM”:
 
 ### The layers
 
@@ -712,7 +712,7 @@ That's outdated.
 Continuous batching is enabled by default in its server.
 [GitHub](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md?utm_source=chatgpt.com)
 
-So llama.cpp can absolutely serve applications.
+This means llama.cpp can absolutely serve applications.
 
 But vLLM takes the serving problem considerably further.
 
@@ -915,7 +915,7 @@ A Mac with 64 or 128 GB unified memory can therefore run models that would other
 `mlx-lm` provides generation, quantisation, Hugging Face integration and even fine-tuning specifically on Apple Silicon.
 [GitHub](https://github.com/ml-explore/mlx-lm?pubDate=20260614\&utm_source=chatgpt.com)
 
-So if I had a high-memory Mac Studio, I would seriously investigate:
+If I had a high-memory Mac Studio, I would seriously investigate:
 
 ```text
 MLX-LM
@@ -956,7 +956,7 @@ Think:
 Ollama itself pins and integrates llama.cpp and adds compatibility and scheduling around it.
 [GitHub](https://github.com/ollama/ollama/blob/main/llama/README.md?utm_source=chatgpt.com)
 
-So instead of doing:
+Instead of doing:
 
 ```bash
 wget model.gguf
@@ -1201,7 +1201,7 @@ context parallelism for scaling inference across hardware.
 
 ---
 
-### 11. So which would I choose?
+### 11. Which would I choose?
 
 For **local application development**:
 

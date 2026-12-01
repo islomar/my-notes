@@ -43,12 +43,12 @@
     tasks, a stronger model for implementation, and another for architecture/review.
   - OpenCode’s primary agents can then invoke subagents automatically based on their descriptions, and each subagent can
     have its own configured model.
-  - There is also a separate
-    [`small_model`](https://github.com/mudrii/opencode-docs/blob/main/docs/official/config.md#models) setting for
+  - A separate
+    [`small_model`](https://github.com/mudrii/opencode-docs/blob/main/docs/official/config.md#models) setting also covers
     lightweight internal tasks such as title generation, so OpenCode already has the idea of using a cheaper model for
     some work built into its configuration.
-  - There is also already a third-party project called
-    [opencode-model-router](https://github.com/marco-jardim/opencode-model-router) specifically designed to add
+  - A third-party project,
+    [opencode-model-router](https://github.com/marco-jardim/opencode-model-router), already exists, specifically designed to add
     automatic tier-based routing such as fast, medium, and heavy, mapping task types to different configured models.
   - Another routing tool: [NVIDIA NeMo Switchyard](https://github.com/NVIDIA-NeMo/Switchyard)
 
