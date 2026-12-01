@@ -201,6 +201,8 @@ For example, Qwen, Llama, Mistral or `gpt-oss` are the **models**. Something suc
 **actual inference engine** doing the matrix calculations. Ollama, LM Studio and Docker Model Runner sit one level
 higher and make those engines/models convenient to run and expose via an API.
 
+<!-- vale write-good.Weasel = NO -->
+
 | | Ollama | LM Studio | Docker Model Runner |
 |---|---|---|---|
 | Main philosophy | Developer-friendly local LLM runtime | Desktop LLM workbench | Docker-native LLM runtime |
@@ -213,6 +215,8 @@ higher and make those engines/models convenient to run and expose via an API.
 | Reproducibility/deployment | Good | Less its focus | **Excellent** |
 | Engines | Abstracted by Ollama | llama.cpp; MLX on Apple Silicon | llama.cpp, vLLM, Diffusers |
 | Typical experience | `ollama run ...` | Download → click → chat | `docker model run ...` |
+
+<!-- vale write-good.Weasel = YES -->
 
 LM Studio can expose a local server with OpenAI- and Anthropic-compatible APIs, and currently provides native APIs/SDKs
 as well. [LM Studio](https://lmstudio.ai/docs/developer/core/server?utm_source=chatgpt.com) Ollama similarly exposes an
@@ -602,6 +606,8 @@ vLLM for LLMs.
 
 ### The comparison I would make
 
+<!-- vale write-good.Weasel = NO -->
+
 | | llama.cpp | vLLM | MLX / MLX-LM | Ollama | Docker Model Runner |
 |---|---|---|---|---|---|
 | What is it? | Inference engine + server | High-throughput inference engine/server | Apple ML framework + LLM tooling | LLM runtime/model manager | Docker LLM orchestration |
@@ -617,6 +623,8 @@ vLLM for LLMs.
 | Multi-GPU / distributed | Some | **Excellent** | Limited/specialized | Simplified | vLLM backend |
 | Fine control | **Very high** | **Very high** | High | Medium | Medium |
 | Ease of use | Medium | Medium | Medium | **Very high** | **Very high** |
+
+<!-- vale write-good.Weasel = YES -->
 
 The most significant technical distinction is really **llama.cpp vs vLLM**.
 
@@ -1341,10 +1349,12 @@ often *more consequential* than choosing Ollama versus llama.cpp, because it det
   - Example with MLX running the model and OpenCode as agent
   - [MLX](https://mlx-framework.org/)
     - MLX is an array framework for efficient and flexible machine learning on Apple silicon
+    <!-- vale write-good.Passive = NO -->
     - The design of MLX is inspired by frameworks like PyTorch, Jax, and ArrayFire. A notable difference from these
       frameworks and MLX is the **unified memory model**. Arrays in MLX live in **shared memory**. Operations on MLX
       arrays can be performed on any of the supported device types without performing data copies. Currently supported
       device types are the CPU and GPU.
+    <!-- vale write-good.Passive = YES -->
     - <https://ml-explore.github.io/mlx/build/html/index.html>
   - **Local agentic AI stack**
     - In the base: MLX
