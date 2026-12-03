@@ -126,6 +126,8 @@
 - [Claude Code Sessions](https://github.com/apappascs/claude-code-sessions)
   - Session intelligence for Claude Code
   - Search, analyze, and manage every session across all your projects
+- <https://github.com/softaworks/agent-toolkit>
+  - A curated collection of skills for AI coding agents. Skills are packaged instructions and scripts that extend agent capabilities across development, documentation, planning, and professional workflows.
 
 ![My overlapping skills: fix pending](images/my-overlapping-skills-2026-11-14.png)
 When two skills give the same kind of trigger ("debug this"), which one fires is close to random, and the two follow different processes. That makes runs unpredictable.
@@ -138,6 +140,9 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps)
 - [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
+- [`/gepetto](https://github.com/softaworks/agent-toolkit/blob/main/skills/gepetto/README.md)
+  - Gepetto transforms your rough feature sketches into detailed, battle-tested specifications that spring into action.
+  - Gepetto carves vague ideas into comprehensive, sectionized implementation plans through structured research, stakeholder interviews, and multi-LLM review.
 
 ### Skills for testing
 
