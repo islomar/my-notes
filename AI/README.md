@@ -9,7 +9,7 @@
   - [List of interesting MCPs](#list-of-interesting-mcps)
   - [List of interesting skills or plugins](#list-of-interesting-skills-or-plugins)
     - [Skills for Code reviews](#skills-for-code-reviews)
-    - [Skills for vertical/story slicing](#skills-for-verticalstory-slicing)
+    - [Skills for taking smaller safer steps](#skills-for-taking-smaller-safer-steps)
     - [Skills for testing](#skills-for-testing)
     - [Skills for refactoring](#skills-for-refactoring)
     - [Skills for TDD](#skills-for-tdd)
@@ -136,8 +136,9 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - <https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md>
 
-### Skills for vertical/story slicing
+### Skills for taking smaller safer steps
 
+- [Story mapping Claude plugin by Jeff Patton](https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/#i)
 - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps)
 - [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
 - [`/gepetto](https://github.com/softaworks/agent-toolkit/blob/main/skills/gepetto/README.md)
