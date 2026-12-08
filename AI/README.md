@@ -15,6 +15,7 @@
     - [Skills for TDD](#skills-for-tdd)
     - [Skills for learning](#skills-for-learning)
     - [Skills for SW design](#skills-for-sw-design)
+    - [How to create a skill](#how-to-create-a-skill)
     - [How to install a skill](#how-to-install-a-skill)
     - [How to update a skill](#how-to-update-a-skill)
   - [AI and Product Management](#ai-and-product-management)
@@ -174,6 +175,12 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
 - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture)  
+
+### How to create a skill
+
+- [How to create custom skills](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) (Anthropic)
+- <https://github.com/lexler/skill-factory>
+- <https://github.com/eferro/skill-factory/>
 
 ### How to install a skill
 

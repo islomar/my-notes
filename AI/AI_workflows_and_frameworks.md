@@ -60,6 +60,10 @@
 - <https://github.com/siarhei-belavus/agent-smitt>
   - Agent skills for taking an idea through design, specification, implementation, review, and delivery across one or several repositories.
   - This is my evolution of Matt Pocock's skills. It
+- [Agentic Workflows: The workflow was already there (Joe Bew)](https://joebew42.github.io/2026/10/15/agentic-workflows-the-workflow-was-already-there/)
+  - Code agnostic skills
+  - As a team, we are used to pair and, lately, more and more mob programming.
+    We always discuss what to do together, product manager included, and then write the specification in a pair, as a mob, or solo.
 
 #### Codely
 
