@@ -1,0 +1,7 @@
+This is a plain text file.
+
+It contains multiple lines of text
+without any special formatting.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.

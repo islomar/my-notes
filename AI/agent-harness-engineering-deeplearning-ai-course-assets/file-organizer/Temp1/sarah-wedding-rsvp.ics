@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Invite//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:sarah-and-dev-wedding-20270515@invite-mail.net
+DTSTAMP:20261102T180000Z
+DTSTART;TZID=America/Los_Angeles:20270515T160000
+DTEND;TZID=America/Los_Angeles:20270515T230000
+SUMMARY:Sarah & Dev's Wedding
+LOCATION:Willow Creek Vineyard, Sonoma, CA
+DESCRIPTION:Ceremony at 4pm, reception to follow. RSVP by March 1.
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

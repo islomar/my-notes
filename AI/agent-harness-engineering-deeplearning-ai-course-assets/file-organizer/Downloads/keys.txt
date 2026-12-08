@@ -1,0 +1,18 @@
+stripe test
+pk_test_51OhbVrpoiVgRV5IfLBcbfno
+sk_test_51GMbJmTPSIAoCLrZ3aWZkSB
+
+openai (personal)
+sk-proj-RJtBRnlWmTSHf6pWkLUyifDLkDmWJ6UuVTAIjvFu7WICPhDe
+
+aws - staging deploy user
+AWS_ACCESS_KEY_ID=AKIAUZRENUN5Z3JQIP98
+AWS_SECRET_ACCESS_KEY=H2ZUCr+lgotu2iXW7GboIRoL3u6aHwnMztVuaP/c
+
+github token (expires dec)
+ghp_h7x41Ztpdp4K8ffUF0eWIXiiQE8JkqH3MB9n
+
+sendgrid
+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
+
+db staging pw: AD3UdRPPgdzUvZ3g

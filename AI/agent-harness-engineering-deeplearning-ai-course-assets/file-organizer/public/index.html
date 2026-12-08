@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f7f3">
+    <title>Filekeeper — a calmer Downloads folder</title>
+    <link rel="stylesheet" href="/styles.css?v=active-runs-1">
+    <script type="module" src="/app.js?v=active-runs-1"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Filekeeper home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h5l2 2h8A2.5 2.5 0 0 1 24 10.5v10a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 4 20.5v-12Z" stroke="currentColor" stroke-width="1.7"/><path d="M4.5 12h19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m11 16 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span>filekeeper<span class="brand-period">.</span></span>
+        </a>
+        <div class="local-badge"><span class="live-dot"></span><span>Runs on this machine</span></div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ROOM TO BREATHE</p>
+        <h1 id="page-title">A calmer folder<br>starts <span>right here.</span></h1>
+        <p class="intro-copy">Your files, thoughtfully sorted. Filekeeper gathers the loose ends, clears out empty folders, then gives everything a place.</p>
+      </section>
+
+      <section class="organizer-card" aria-labelledby="organize-title">
+        <div class="card-heading">
+          <div class="step-number">01</div>
+          <div>
+            <p class="card-kicker">THE FOLDER</p>
+            <h2 id="organize-title">Where should we begin?</h2>
+          </div>
+        </div>
+        <form id="organize-form">
+          <label for="directory">Folder path <span>relative to your workspace</span></label>
+          <div class="input-row">
+            <div class="path-input-wrap">
+              <svg class="folder-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M2.5 5.75A1.75 1.75 0 0 1 4.25 4h3.2l1.6 1.65h6.7A1.75 1.75 0 0 1 17.5 7.4v7.35a1.75 1.75 0 0 1-1.75 1.75h-11A2.25 2.25 0 0 1 2.5 14.25v-8.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 8h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+              <input id="directory" name="directory" value="Downloads/" autocomplete="off" spellcheck="false" aria-describedby="path-help" required>
+            </div>
+            <button id="organize-button" class="organize-button" type="submit" disabled>
+              <span>Organize</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button id="stop-button" class="stop-button" type="button" hidden>Stop</button>
+          </div>
+          <p id="path-help" class="field-hint">Choose a folder inside the app workspace. Your files stay on this machine.</p>
+        </form>
+
+        <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+
+        <section id="activity-panel" class="activity-panel" aria-labelledby="activity-title" hidden>
+          <div class="activity-heading">
+            <div>
+              <p class="card-kicker">LIVE ACTIVITY</p>
+              <h3 id="activity-title">The organizer is at work<span class="working-dots"><i></i><i></i><i></i></span></h3>
+            </div>
+            <span id="tool-count" class="tool-count">0 calls</span>
+          </div>
+          <section id="approval-card" class="approval-card" aria-labelledby="approval-title" role="alert" hidden>
+            <div class="approval-mark" aria-hidden="true">!</div>
+            <div class="approval-content">
+              <p class="card-kicker">ACTION PAUSED · YOUR APPROVAL NEEDED</p>
+              <h4 id="approval-title">Move confidential file?</h4>
+              <p id="approval-tool" class="approval-tool"></p>
+              <code id="approval-arguments" class="approval-arguments"></code>
+              <div class="approval-actions">
+                <button id="deny-approval" class="deny-approval" type="button">Leave it in place</button>
+                <button id="allow-approval" class="allow-approval" type="button">Approve move</button>
+              </div>
+            </div>
+          </section>
+          <section id="question-card" class="question-card" aria-labelledby="question-title" role="group" hidden>
+            <div class="question-mark" aria-hidden="true">?</div>
+            <div class="question-content">
+              <p class="card-kicker">YOUR ORGANIZING PREFERENCE</p>
+              <h4 id="question-title">How would you like these files grouped?</h4>
+              <p id="question-prompt" class="question-prompt"></p>
+              <div id="question-options" class="question-options" role="group" aria-label="Choose one option"></div>
+              <p class="question-memory-note">Your choice will be remembered for future runs.</p>
+            </div>
+          </section>
+          <div id="activity-list" class="activity-list" role="log" aria-live="polite" aria-relevant="additions text"></div>
+          <div class="assistant-note">
+            <span class="note-sparkle" aria-hidden="true">✳</span>
+            <p id="assistant-message">Taking a first look around…</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="process" aria-label="How it works">
+        <p class="process-title">A gentle three-step reset</p>
+        <div class="process-steps">
+          <div class="process-step">
+            <span class="process-icon icon-gather" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7.5A2.5 2.5 0 0 1 7.5 5h3l2 2H17a2 2 0 0 1 2 2v7.5a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 16.5v-9Z" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M8 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+            <span><strong>Gather</strong><small>Bring every file together</small></span>
+          </div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div class="process-step">
+            <span class="process-icon icon-clear" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M10 7V5h4v2m3 0-.7 12H7.7L7 7m3.5 3v5m3-5v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Clear</strong><small>Remove empty folders</small></span>
+          </div>
+          <span class="step-arrow" aria-hidden="true">→</span>
+          <div class="process-step">
+            <span class="process-icon icon-place" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4.5 8A2.5 2.5 0 0 1 7 5.5h3l2 2h5A2.5 2.5 0 0 1 19.5 10v7A2.5 2.5 0 0 1 17 19.5H7A2.5 2.5 0 0 1 4.5 17V8Z" stroke="currentColor" stroke-width="1.5"/><path d="m9 13 2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span><strong>Place</strong><small>Sort into useful groups</small></span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><span class="footer-flower">✳</span> Made for the little things that add up.</footer>
+    </main>
+  </body>
+</html>

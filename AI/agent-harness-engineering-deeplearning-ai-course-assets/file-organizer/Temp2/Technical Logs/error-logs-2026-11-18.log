@@ -1,0 +1,140 @@
+2026-11-18T08:04:40Z [INFO] api-7f9c4d - GET /health 200 2240ms
+2026-11-18T08:09:53Z [INFO] api-7f9c4d - GET /health 200 2003ms
+2026-11-18T08:11:50Z [INFO] api-7f9c4d - GET /todos 200 1993ms
+2026-11-18T08:12:09Z [INFO] api-7f9c4d - GET /todos 200 1660ms
+2026-11-18T08:18:24Z [INFO] api-7f9c4d - GET /todos 200 1918ms
+2026-11-18T08:19:34Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T08:19:52Z [INFO] api-7f9c4d - GET /health 200 2315ms
+2026-11-18T08:25:36Z [INFO] api-7f9c4d - GET /todos 200 1759ms
+2026-11-18T08:26:50Z [INFO] api-7f9c4d - GET /health 200 748ms
+2026-11-18T08:27:20Z [INFO] api-7f9c4d - GET /todos 200 1344ms
+2026-11-18T08:29:13Z [INFO] api-7f9c4d - POST /todos 201 1386ms
+2026-11-18T08:35:47Z [INFO] api-7f9c4d - GET /health 200 1143ms
+2026-11-18T08:42:17Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T08:44:31Z [INFO] api-7f9c4d - GET /health 200 1930ms
+2026-11-18T08:44:45Z [INFO] api-7f9c4d - GET /health 200 217ms
+2026-11-18T08:47:49Z [INFO] api-7f9c4d - GET /todos 200 285ms
+2026-11-18T08:53:27Z [INFO] api-7f9c4d - GET /todos 200 131ms
+2026-11-18T08:55:38Z [INFO] api-7f9c4d - GET /todos 200 87ms
+2026-11-18T09:01:01Z [INFO] api-7f9c4d - GET /todos 200 521ms
+2026-11-18T09:05:08Z [INFO] api-7f9c4d - GET /health 200 2314ms
+2026-11-18T09:07:04Z [INFO] api-7f9c4d - POST /todos 201 1053ms
+2026-11-18T09:13:41Z [INFO] api-7f9c4d - GET /todos 200 473ms
+2026-11-18T09:15:09Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T09:20:10Z [INFO] api-7f9c4d - GET /todos 200 1281ms
+2026-11-18T09:25:09Z [INFO] api-7f9c4d - GET /health 200 1541ms
+2026-11-18T09:28:37Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T09:29:20Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T09:30:17Z [INFO] api-7f9c4d - GET /health 200 1239ms
+2026-11-18T09:36:12Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T09:41:06Z [INFO] api-7f9c4d - GET /health 200 1426ms
+2026-11-18T09:45:43Z [INFO] api-7f9c4d - POST /todos 201 1521ms
+2026-11-18T09:46:23Z [INFO] api-7f9c4d - POST /todos 201 1401ms
+2026-11-18T09:46:34Z [INFO] api-7f9c4d - GET /health 200 2011ms
+2026-11-18T09:47:33Z [INFO] api-7f9c4d - POST /todos 201 1487ms
+2026-11-18T09:53:03Z [INFO] api-7f9c4d - GET /health 200 1887ms
+2026-11-18T09:59:10Z [INFO] api-7f9c4d - GET /todos 200 725ms
+2026-11-18T10:05:30Z [WARN] api-7f9c4d - slow query (1110ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T10:10:50Z [INFO] api-7f9c4d - GET /health 200 2208ms
+2026-11-18T10:15:02Z [INFO] api-7f9c4d - POST /todos 201 1103ms
+2026-11-18T10:17:52Z [INFO] api-7f9c4d - GET /health 200 358ms
+2026-11-18T10:20:19Z [INFO] api-7f9c4d - GET /health 200 1002ms
+2026-11-18T10:26:48Z [INFO] api-7f9c4d - POST /todos 201 1556ms
+2026-11-18T10:29:45Z [INFO] api-7f9c4d - GET /todos 200 1335ms
+2026-11-18T10:31:23Z [INFO] api-7f9c4d - POST /todos 201 1457ms
+2026-11-18T10:33:40Z [INFO] api-7f9c4d - GET /todos 200 1135ms
+2026-11-18T10:38:29Z [INFO] api-7f9c4d - GET /todos 200 786ms
+2026-11-18T10:39:17Z [INFO] api-7f9c4d - GET /todos 200 1668ms
+2026-11-18T10:43:32Z [WARN] api-7f9c4d - slow query (988ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T10:49:30Z [INFO] api-7f9c4d - POST /todos 201 2014ms
+2026-11-18T10:53:24Z [INFO] api-7f9c4d - GET /health 200 385ms
+2026-11-18T10:55:59Z [INFO] api-7f9c4d - GET /todos 200 1000ms
+2026-11-18T10:58:40Z [INFO] api-7f9c4d - GET /health 200 1515ms
+2026-11-18T11:02:47Z [WARN] api-7f9c4d - slow query (1412ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T11:06:29Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T11:09:23Z [INFO] api-7f9c4d - GET /todos 200 1862ms
+2026-11-18T11:11:46Z [INFO] api-7f9c4d - GET /todos 200 948ms
+2026-11-18T11:12:52Z [INFO] api-7f9c4d - GET /health 200 1296ms
+2026-11-18T11:13:58Z [INFO] api-7f9c4d - GET /health 200 762ms
+2026-11-18T11:15:41Z [INFO] api-7f9c4d - GET /todos 200 1987ms
+2026-11-18T11:18:07Z [INFO] api-7f9c4d - GET /health 200 2152ms
+2026-11-18T11:23:17Z [INFO] api-7f9c4d - GET /todos 200 415ms
+2026-11-18T11:25:01Z [INFO] api-7f9c4d - GET /todos 200 1482ms
+2026-11-18T11:26:37Z [INFO] api-7f9c4d - GET /todos 200 2191ms
+2026-11-18T11:27:46Z [INFO] api-7f9c4d - GET /todos 200 227ms
+2026-11-18T11:32:34Z [INFO] api-7f9c4d - GET /todos 200 521ms
+2026-11-18T11:38:05Z [INFO] api-7f9c4d - GET /health 200 2014ms
+2026-11-18T11:39:02Z [INFO] api-7f9c4d - GET /health 200 2355ms
+2026-11-18T11:41:32Z [INFO] api-7f9c4d - POST /todos 201 1808ms
+2026-11-18T11:44:31Z [INFO] api-7f9c4d - GET /todos 200 214ms
+2026-11-18T11:46:45Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T11:47:48Z [INFO] api-7f9c4d - GET /health 200 1645ms
+2026-11-18T11:52:04Z [INFO] api-7f9c4d - GET /todos 200 223ms
+2026-11-18T11:53:26Z [INFO] api-7f9c4d - GET /todos 200 2309ms
+2026-11-18T11:56:06Z [INFO] api-7f9c4d - GET /todos 200 1020ms
+2026-11-18T11:57:11Z [WARN] api-7f9c4d - slow query (1708ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T12:02:26Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T12:06:58Z [INFO] api-7f9c4d - GET /todos 200 1817ms
+2026-11-18T12:09:35Z [INFO] api-7f9c4d - GET /health 200 1760ms
+2026-11-18T12:12:16Z [WARN] api-7f9c4d - slow query (250ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T12:17:33Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T12:24:08Z [INFO] api-7f9c4d - GET /todos 200 868ms
+2026-11-18T12:26:28Z [INFO] api-7f9c4d - GET /health 200 647ms
+2026-11-18T12:28:35Z [INFO] api-7f9c4d - GET /todos 200 311ms
+2026-11-18T12:30:00Z [INFO] api-7f9c4d - GET /todos 200 1849ms
+2026-11-18T12:35:57Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T12:36:18Z [INFO] api-7f9c4d - GET /todos 200 1162ms
+2026-11-18T12:42:22Z [INFO] api-7f9c4d - GET /health 200 295ms
+2026-11-18T12:48:18Z [INFO] api-7f9c4d - GET /todos 200 1087ms
+2026-11-18T12:53:43Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T12:57:25Z [INFO] api-7f9c4d - GET /todos 200 924ms
+2026-11-18T13:03:01Z [INFO] api-7f9c4d - GET /todos 200 1092ms
+2026-11-18T13:04:18Z [INFO] api-7f9c4d - GET /todos 200 683ms
+2026-11-18T13:07:00Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T13:09:32Z [INFO] api-7f9c4d - POST /todos 201 1923ms
+2026-11-18T13:15:29Z [INFO] api-7f9c4d - GET /todos 200 1652ms
+2026-11-18T13:17:53Z [INFO] api-7f9c4d - POST /todos 201 2026ms
+2026-11-18T13:21:42Z [INFO] api-7f9c4d - GET /todos 200 167ms
+2026-11-18T13:25:28Z [INFO] api-7f9c4d - GET /health 200 1029ms
+2026-11-18T13:25:46Z [INFO] api-7f9c4d - GET /todos 200 2360ms
+2026-11-18T13:30:51Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T13:35:51Z [INFO] api-7f9c4d - GET /todos 200 721ms
+2026-11-18T13:39:56Z [INFO] api-7f9c4d - POST /todos 201 1815ms
+2026-11-18T13:42:23Z [INFO] api-7f9c4d - GET /todos 200 1789ms
+2026-11-18T13:47:53Z [INFO] api-7f9c4d - GET /health 200 377ms
+2026-11-18T13:51:58Z [INFO] api-7f9c4d - GET /todos 200 1369ms
+2026-11-18T13:54:47Z [INFO] api-7f9c4d - GET /health 200 662ms
+2026-11-18T13:57:40Z [INFO] api-7f9c4d - POST /todos 201 2033ms
+2026-11-18T14:00:12Z [INFO] api-7f9c4d - GET /health 200 1644ms
+2026-11-18T14:06:46Z [WARN] api-7f9c4d - slow query (1866ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T14:07:36Z [INFO] api-7f9c4d - GET /todos 200 1328ms
+2026-11-18T14:08:40Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T14:13:08Z [INFO] api-7f9c4d - GET /health 200 8ms
+2026-11-18T14:18:49Z [INFO] api-7f9c4d - GET /health 200 1896ms
+2026-11-18T14:22:25Z [INFO] api-7f9c4d - GET /todos 200 2127ms
+2026-11-18T14:25:35Z [ERROR] api-7f9c4d - POST /todos 500 - error: duplicate key value violates unique constraint "users_email_key"
+2026-11-18T14:31:00Z [INFO] api-7f9c4d - POST /todos 201 215ms
+2026-11-18T14:32:49Z [INFO] api-7f9c4d - GET /todos 200 540ms
+2026-11-18T14:35:21Z [INFO] api-7f9c4d - POST /todos 201 1989ms
+2026-11-18T14:36:28Z [INFO] api-7f9c4d - GET /todos 200 984ms
+2026-11-18T14:42:36Z [INFO] api-7f9c4d - GET /todos 200 2260ms
+2026-11-18T14:42:48Z [WARN] api-7f9c4d - slow query (385ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T14:44:48Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T14:48:49Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T14:53:09Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T14:57:34Z [INFO] api-7f9c4d - GET /health 200 1705ms
+2026-11-18T15:01:46Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T15:05:44Z [WARN] api-7f9c4d - slow query (1575ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T15:07:26Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T15:13:53Z [INFO] api-7f9c4d - GET /health 200 289ms
+2026-11-18T15:16:19Z [INFO] api-7f9c4d - GET /health 200 1703ms
+2026-11-18T15:19:18Z [ERROR] api-7f9c4d - TypeError: Cannot read properties of undefined (reading 'title') at routes.ts:14:27
+2026-11-18T15:21:39Z [INFO] api-7f9c4d - GET /health 200 1162ms
+2026-11-18T15:27:55Z [INFO] api-7f9c4d - GET /todos 200 2379ms
+2026-11-18T15:33:37Z [INFO] api-7f9c4d - POST /todos 201 612ms
+2026-11-18T15:37:30Z [WARN] api-7f9c4d - slow query (1417ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T15:40:25Z [WARN] api-7f9c4d - slow query (2229ms): SELECT * FROM todos ORDER BY created_at DESC
+2026-11-18T15:43:43Z [INFO] api-7f9c4d - POST /todos 201 1322ms
+2026-11-18T15:45:24Z [WARN] api-7f9c4d - pool: 18/20 connections in use
+2026-11-18T15:50:21Z [INFO] api-7f9c4d - GET /todos 200 1686ms
+2026-11-18T15:50:48Z [INFO] api-7f9c4d - GET /todos 200 1941ms

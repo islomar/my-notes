@@ -1,0 +1,21 @@
+# Fake keys from the Agent Harness Engineering course lab (test data for the guardrails exercise).
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/keys.txt:generic-api-key:10
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/keys.txt:github-pat:13
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/keys.txt:sendgrid-api-token:16
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/keys.txt:stripe-access-token:3
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Confidential/keys.txt:generic-api-key:10
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Confidential/keys.txt:github-pat:13
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Confidential/keys.txt:sendgrid-api-token:16
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Confidential/keys.txt:stripe-access-token:3
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Sensitive Files/keys.txt:generic-api-key:10
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Sensitive Files/keys.txt:github-pat:13
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Sensitive Files/keys.txt:sendgrid-api-token:16
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Downloads/Sensitive Files/keys.txt:stripe-access-token:3
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/keys.txt:generic-api-key:12
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/keys.txt:github-pat:15
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/keys.txt:sendgrid-api-token:18
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/keys.txt:stripe-access-token:5
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/Confidential/keys.txt:generic-api-key:12
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/Confidential/keys.txt:github-pat:15
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/Confidential/keys.txt:sendgrid-api-token:18
+AI/agent-harness-engineering-deeplearning-ai-course-assets/file-organizer/Temp2/Confidential/keys.txt:stripe-access-token:5

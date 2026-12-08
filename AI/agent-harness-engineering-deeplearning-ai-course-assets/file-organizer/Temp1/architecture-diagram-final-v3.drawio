@@ -1,0 +1,19 @@
+<mxfile host="app.diagrams.net" modified="2026-11-10T16:22:41.000Z" version="24.7.17">
+  <diagram id="arch" name="Architecture v3">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="web" value="Web App (React)" style="rounded=1;fillColor=#dae8fc;" vertex="1" parent="1"><mxGeometry x="40" y="40" width="140" height="60" as="geometry"/></mxCell>
+        <mxCell id="lb" value="Load Balancer" style="rounded=1;fillColor=#f5f5f5;" vertex="1" parent="1"><mxGeometry x="240" y="40" width="140" height="60" as="geometry"/></mxCell>
+        <mxCell id="api" value="todo-api (x3)" style="rounded=1;fillColor=#d5e8d4;" vertex="1" parent="1"><mxGeometry x="440" y="40" width="140" height="60" as="geometry"/></mxCell>
+        <mxCell id="db" value="Postgres 16" style="shape=cylinder;fillColor=#fff2cc;" vertex="1" parent="1"><mxGeometry x="400" y="180" width="100" height="80" as="geometry"/></mxCell>
+        <mxCell id="redis" value="Redis" style="shape=cylinder;fillColor=#f8cecc;" vertex="1" parent="1"><mxGeometry x="540" y="180" width="100" height="80" as="geometry"/></mxCell>
+        <mxCell id="e1" edge="1" source="web" target="lb" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" edge="1" source="lb" target="api" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" edge="1" source="api" target="db" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" edge="1" source="api" target="redis" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

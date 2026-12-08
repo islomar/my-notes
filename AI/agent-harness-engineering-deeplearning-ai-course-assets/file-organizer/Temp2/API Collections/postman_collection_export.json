@@ -1,0 +1,71 @@
+{
+  "info": {
+    "_postman_id": "8f3c2a1e-4b7d-4e2a-9c1f-2d6b0e5a7f31",
+    "name": "Todo API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List todos",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/todos"
+      }
+    },
+    {
+      "name": "Create todo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Write release notes\"}"
+        },
+        "url": "{{baseUrl}}/todos"
+      }
+    },
+    {
+      "name": "Get todo",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/todos/:id"
+      }
+    },
+    {
+      "name": "Update todo",
+      "request": {
+        "method": "PATCH",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"done\": true}"
+        },
+        "url": "{{baseUrl}}/todos/:id"
+      }
+    },
+    {
+      "name": "Delete todo",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/todos/:id"
+      }
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ]
+}
