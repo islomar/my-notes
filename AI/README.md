@@ -135,10 +135,13 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 ### Skills for Code reviews
 
 - <https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md>
+- <https://github.com/alibaba/open-code-review>
+- <https://github.com/jcesarperez/review-powers>
 
 ### Skills for taking smaller safer steps
 
-- [Story mapping Claude plugin by Jeff Patton](https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/#i)
+- [Story mapping Claude plugin by Jeff Patton](https://mrjeffpatton.github.io/Story-Mapping-Plugin-Resources/)
+  - <https://jpattonassociates.com/story-mapping-claude-plugin/>
 - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps)
 - [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
 - [`/gepetto](https://github.com/softaworks/agent-toolkit/blob/main/skills/gepetto/README.md)
@@ -159,6 +162,8 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - <https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd>
 - <https://github.com/eferro/skill-factory/blob/main/output_skills/testing/tdd>
+- <https://github.com/jonreid/TDDSkill> (Jon Reid, Technical Coach)
+- <https://github.com/lexler/skill-factory/blob/main/output_skills/testing/tdd/SKILL.md>
 
 ### Skills for learning
 

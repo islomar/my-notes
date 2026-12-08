@@ -7,6 +7,7 @@
   - [Frameworks and workflows](#frameworks-and-workflows)
     - [From specific people](#from-specific-people)
       - [General](#general-1)
+      - [Codely](#codely)
       - [Eduardo Ferro: building got cheap, complexity didn't](#eduardo-ferro-building-got-cheap-complexity-didnt)
       - [Real-world feature build with Claude Code: every step explained (Matt Pocock)](#real-world-feature-build-with-claude-code-every-step-explained-matt-pocock)
   - [Software factories](#software-factories)
@@ -34,17 +35,37 @@
 <!-- vale Vale.Repetition = YES -->
 - [OpenSpec](https://github.com/Fission-AI/openspec)  
   - Spec-driven development (SDD) for AI coding assistants.
+  - It has several skills, e.g. `/explore` (similar to `grill-me`, `/propose`, `/update-change`, `/apply-change`, `/verify-change` (optional), `/archive-change`
+  - [Qué es y cómo funciona OpenSpec](https://www.youtube.com/watch?v=FiEVRH-189Q) (vídeo Codely)
+  - More fluid and easier than Spec Kit
 - [GitHub Spec Kit](https://github.github.com/spec-kit/)
   - Spec Kit gives your coding agent structured processes that keep intent and evidence ahead of implementation.
   - Start with Spec-Driven Development (SDD), bug fixing, or idea assessment.
   - Run a process step by step, automate it, or shape one of your own — including processes beyond software development.
+  - Quite rigid and complex to use
 
 ### From specific people
 
 #### General
 
+- <https://github.com/obra/superpowers>
+  - An agentic skills framework & software development methodology that works.
 - Matt Pocock: [ask-matt](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md)
   - idea → ship
+- [Clone the developer](https://sundharesan11.github.io/devtwin/)
+  - <https://github.com/sundharesan11/devtwin>
+  - Your developer twin, for every coding agent
+  - Clone the developer: project context, decisions and handoffs carried into every coding-agent session. Local-first, open source.
+  - Your agents can read any codebase. devtwin gives them your taste and carries it into every project you work on.  
+- <https://github.com/siarhei-belavus/agent-smitt>
+  - Agent skills for taking an idea through design, specification, implementation, review, and delivery across one or several repositories.
+  - This is my evolution of Matt Pocock's skills. It
+
+#### Codely
+
+- <https://github.com/CodelyTV/agent-harness>
+  - Skills, plugins and hooks so your agent writes the code you expect, the way you expect.
+- [Haz que los agentes programen como tú](https://www.youtube.com/watch?v=J33wzxZNrxY) (10 min. video)
 
 #### Eduardo Ferro: building got cheap, complexity didn't
 
@@ -147,6 +168,7 @@
 - **Summary of the process**:
   - [`/grill-me`](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md)
   - [`/domain-modelling`](https://github.com/mattpocock/skills/blob/main/docs/engineering/domain-modeling.md?plain=1)
+  - `/implement`(if it's small, otherwise `/to-spec`+ `/to-tickets`)
   - [`/write-a-prd`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-spec/SKILL.md)
     - Later renamed to `/to-prd`, then to **`/to-spec`**
   - [`/prd-to-issues`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)

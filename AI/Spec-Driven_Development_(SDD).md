@@ -63,6 +63,7 @@
 ## [Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl](https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html) - 15.10.2025
 
 - **Spec-first**
+  - Specs die at the merge
 - **Spec-anchored**
   - You keep the spec even after the task is complete, to continue using it for evolution and maintenance of the respective feature.
 - **Spec-as-source**
