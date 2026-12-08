@@ -43,6 +43,7 @@
   - This tutorial also exists on
     [Google Sheets using Anthropic's Claude for Sheets extension](https://docs.google.com/spreadsheets/d/19jzLgRruG9kjUQNKtCg1ZjdD6l6weA6qRXG5zLIAhC8/edit?usp=sharing)
 - [Thinking Different with AI: A Self-Paced Collaborative Course](https://flowchainsensei.wordpress.com/2025/05/30/thinking-different-with-ai-a-self-paced-collaborative-course/)
+- [Agent Harness Engineering: Build an agent by wrapping an LLM with a harness](https://www.deeplearning.ai/courses/agent-harness-engineering) (DeepLearning.AI, Andrew Ng)
 
 ## Commercial
 
