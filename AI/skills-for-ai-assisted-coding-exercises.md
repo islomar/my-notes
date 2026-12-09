@@ -6,6 +6,7 @@
   - [Two setups](#two-setups)
     - [Claude Code on my machine](#claude-code-on-my-machine)
     - [A hosted pad without skills](#a-hosted-pad-without-skills)
+      - [CoderPad](#coderpad)
   - [By kind of exercise](#by-kind-of-exercise)
     - [Add a feature to an existing ports-and-adapters codebase](#add-a-feature-to-an-existing-ports-and-adapters-codebase)
     - [Review existing code or a diff](#review-existing-code-or-a-diff)
@@ -80,6 +81,22 @@ Some platforms give an assistant with a model picker but no way to install skill
 - If it reads nothing, paste the working agreement as the first message and use the short prompts of the cheat sheet.
 - Pick the strongest model for design and review, and a faster one for mechanical edits.
 - Keep a local file with the prompts, ready to paste.
+
+#### CoderPad
+
+- The CoderPad agent cannot install custom skills, and it does not read or follow an `AGENTS.md`.
+- It works only from the files in `/home/coderpad/app` and from what I write in the chat.
+- Conventions I give in the chat apply for the rest of the session.
+  The first chat message carries the working agreement below and the parts of the skills I want it to follow:
+
+```text
+For the rest of this session, follow these conventions:
+- TDD: write one failing test, then the smallest change to pass it. One behaviour per cycle. Refactor only on green, and only when I ask.
+- Tests check behaviour through public interfaces, never private details or internal collaborators.
+- Ports and adapters: anything that does I/O or runs out-of-process is an adapter, outside the domain and the use cases.
+  The domain defines the ports; adapters implement them; use cases never create concrete adapters.
+- Review findings: classify each one as blocking, non-blocking or deferred, with evidence. Do not fix anything unless I ask.
+```
 
 A working agreement that fits in one message:
 
