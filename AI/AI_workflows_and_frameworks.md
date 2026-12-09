@@ -16,6 +16,8 @@
 
 # AI workflows and frameworks
 
+Diagrams of the Eduardo Ferro and Matt Pocock workflows: [AI workflows summary](AI_workflows_summary.md).
+
 ## General
 
 - [EP232: 6 Frequently Used Orchestration Frameworks in an AI system](https://blog.bytebytego.com/p/ep232-6-frequently-used-orchestration)

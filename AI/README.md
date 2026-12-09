@@ -21,6 +21,7 @@
   - [AI and Product Management](#ai-and-product-management)
   - [TDD, LLM, TBD: PDQ, OK?](#tdd-llm-tbd-pdq-ok)
   - [LangGraph](#langgraph)
+  - [AI workflows and frameworks](#ai-workflows-and-frameworks)
   - [LLM tooling and comparisons](#llm-tooling-and-comparisons)
   - [Interesting talks](#interesting-talks)
   - [Other resources](#other-resources)
@@ -145,7 +146,7 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
   - <https://jpattonassociates.com/story-mapping-claude-plugin/>
 - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps)
 - [`/to-tickets`](https://github.com/mattpocock/skills/blob/main/skills/engineering/to-tickets/SKILL.md)
-- [`/gepetto](https://github.com/softaworks/agent-toolkit/blob/main/skills/gepetto/README.md)
+- [`/gepetto`](https://github.com/softaworks/agent-toolkit/blob/main/skills/gepetto/README.md)
   - Gepetto transforms your rough feature sketches into detailed, battle-tested specifications that spring into action.
   - Gepetto carves vague ideas into comprehensive, sectionized implementation plans through structured research, stakeholder interviews, and multi-LLM review.
 
@@ -266,6 +267,11 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
 - [LangChain- Develop AI Agents with LangChain & LangGraph](https://www.udemy.com/course/langchain/?couponCode=CP251120G2V2)
   (18 hours, Ambassador)
 - [LangGraph Agents](https://langchain-ai.github.io/langgraph/)
+
+## AI workflows and frameworks
+
+- [AI workflows and frameworks](./AI_workflows_and_frameworks.md)
+- [AI workflows summary](./AI_workflows_summary.md): diagrams of the Eduardo Ferro and Matt Pocock workflows
 
 ## LLM tooling and comparisons
 
