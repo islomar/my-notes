@@ -31,7 +31,7 @@ members borrow books, return them, and get notified when a reserved book comes b
 | Set up | `AGENTS.md` with the working agreement | Paste the working agreement as the first message |
 | Understand | `/onboard-repo` | UNDERSTAND: Trace the execution flow and explain the architectural boundaries. Do not edit. |
 | Clarify | `/mattpocock-skills:grill-me`, or say "grill me" for `grilling` | DISCOVER: Identify ambiguous business requirements and suggest concrete acceptance examples. |
-| Slice | `hamburger-method`, `small-safe-steps` | PLAN: Propose the smallest independently testable increments. Do not implement yet. |
+| Slice | `hamburger-method`, `small-safe-steps` | PLAN: Propose the smallest independently testable increments. Do not write code yet. |
 | Safety net | `tdd` (seams first) | COVERAGE: Which meaningful regressions would the current tests fail to detect? |
 | Build | `tdd`, `hexagonal-architecture` | RED, then GREEN (see [Prompts](#prompts)) |
 | Debug | `diagnosing-bugs` | Build a failing test that reproduces it before proposing a fix. |
@@ -48,17 +48,17 @@ Rules that hold in every phase:
 
 ### Claude Code on my machine
 
-The skills are installed globally, so they are available in any repository.
+I install the skills globally, so every repository can use them.
 
 | Skill | Source | How it starts | Use it for |
 | --- | --- | --- | --- |
 | `onboard-repo` | mine | `/onboard-repo` or "explain this repository" | First overview: purpose, domain, components, flow, tests, conventions. It runs in a subagent and returns only the report. |
-| `grilling` | Matt Pocock | "grill me on this" | Clarifying a requirement through rounds of numbered questions, each with a recommended answer. |
+| `grilling` | Matt Pocock | "grill me on this" | Clarifying a business rule through rounds of numbered questions, each with a recommended answer. |
 | `grill-me` | Matt Pocock | `/mattpocock-skills:grill-me` only | The same, when I want to start it myself. |
 | `tdd` | Matt Pocock | "let's do this test-first" | Red-green in vertical slices. It agrees the seams (public interfaces under test) before the first test. |
 | `diagnosing-bugs` | Matt Pocock | "debug this", "diagnose" | Feedback loop, reproduce, hypothesise, instrument, fix with a regression test. |
 | `code-review` | Matt Pocock | "review since `<commit>`" | Two reviews of the diff, in parallel: against the repository's standards and against the spec. |
-| `hexagonal-architecture` | eferro | mentions of ports, adapters, hexagonal | The decision rule: "does it do I/O or run out-of-process?" If yes, it is an adapter. |
+| `hexagonal-architecture` | eferro | mentions of ports, adapters, hexagonal | The decision rule: "does it do I/O or run out-of-process?" If yes, that code belongs in an adapter. |
 | `hamburger-method` | eferro | "how do we slice this?" | Options per layer, composed into thin end-to-end slices. |
 | `small-safe-steps` | eferro | "what steps to do X safely?" | Increments with no breakage. Its default size is 1 to 3 hours: ask for 10-minute steps. |
 | `complexity-review` | eferro | proposing a technology or design | Pushes back on queues, retries, events and other machinery the exercise does not need. |
@@ -113,14 +113,14 @@ Before claiming something works, run the tests and show the result.
 
 ### Add a feature to an existing ports-and-adapters codebase
 
-Requirement: "A member cannot have more than three active loans."
+Business rule: "A member cannot have more than three active loans."
 
 1. Run the tests, commit the starting state.
 2. `/onboard-repo`, then ask where a loan rule would live.
-3. Grill the requirement:
+3. Grill the rule:
 
    ```text
-   Grill me on this requirement before we touch the code: "A member cannot have more than three active loans."
+   Grill me on this business rule before we touch the code: "A member cannot have more than three active loans."
    Cover edge cases: overdue loans, reservations, returns on the same day, and what the caller sees when the limit is reached.
    ```
 
@@ -131,12 +131,54 @@ Requirement: "A member cannot have more than three active loans."
    For each increment, name the seam we test it at. Do not implement yet.
    ```
 
-5. Build each increment test-first. The rule is pure domain logic, so it needs no test doubles.
+5. Build each increment test-first. The rule is pure domain logic, so its tests need no test doubles.
+   `Loan`, `MemberId`, `BookId` and the test builders come from the codebase under change.
+
+   First the failing tests, one on each side of the limit.
+
+   TypeScript with Vitest:
+
+   ```typescript
+   // domain/loanPolicy.test.ts
+   import { describe, expect, it } from "vitest";
+   import { canBorrow } from "./loanPolicy";
+   import { aLoan } from "./testing/loanBuilder";
+
+   describe("loan policy", () => {
+     it("lets a member with two active loans borrow", () => {
+       expect(canBorrow([aLoan(), aLoan()])).toBe(true);
+     });
+
+     it("refuses a fourth active loan", () => {
+       expect(canBorrow([aLoan(), aLoan(), aLoan()])).toBe(false);
+     });
+   });
+   ```
+
+   Python with pytest:
+
+   ```python
+   # tests/domain/test_loan_policy.py
+   from domain.loan_policy import can_borrow
+   from tests.builders import a_loan
+
+
+   def test_lets_a_member_with_two_active_loans_borrow():
+       assert can_borrow([a_loan(), a_loan()])
+
+
+   def test_refuses_a_fourth_active_loan():
+       assert not can_borrow([a_loan(), a_loan(), a_loan()])
+   ```
+
+   Then the smallest code that passes them.
 
    TypeScript:
 
    ```typescript
    // domain/loanPolicy.ts
+   import type { Loan } from "./loan";
+
    export const MAX_ACTIVE_LOANS = 3;
 
    export const canBorrow = (activeLoans: readonly Loan[]): boolean =>
@@ -147,7 +189,10 @@ Requirement: "A member cannot have more than three active loans."
 
    ```python
    # domain/loan_policy.py
+   from domain.loan import Loan
+
    MAX_ACTIVE_LOANS = 3
+
 
    def can_borrow(active_loans: list[Loan]) -> bool:
        return len(active_loans) < MAX_ACTIVE_LOANS
@@ -158,10 +203,28 @@ Requirement: "A member cannot have more than three active loans."
    TypeScript, a functional use-case factory:
 
    ```typescript
+   // application/ports.ts
+   import type { Loan, MemberId } from "../domain/loan";
+
    export interface LoanRepository {
      activeLoansOf(memberId: MemberId): Promise<Loan[]>;
      save(loan: Loan): Promise<void>;
    }
+
+   export interface Clock {
+     now(): Date;
+   }
+   ```
+
+   ```typescript
+   // application/borrowBook.ts
+   import { Loan, type BookId, type MemberId } from "../domain/loan";
+   import { canBorrow } from "../domain/loanPolicy";
+   import type { Clock, LoanRepository } from "./ports";
+
+   export type BorrowResult =
+     | { kind: "borrowed"; loan: Loan }
+     | { kind: "limit-reached" };
 
    export const makeBorrowBook = (loans: LoanRepository, clock: Clock) =>
      async (memberId: MemberId, bookId: BookId): Promise<BorrowResult> => {
@@ -174,12 +237,51 @@ Requirement: "A member cannot have more than three active loans."
      };
    ```
 
-   Python, the port as a `Protocol`:
+   Python, the ports as abstract base classes:
 
    ```python
-   class LoanRepository(Protocol):
+   # application/ports.py
+   from abc import ABC, abstractmethod
+   from datetime import datetime
+
+   from domain.loan import Loan, MemberId
+
+
+   class LoanRepository(ABC):
+       @abstractmethod
        def active_loans_of(self, member_id: MemberId) -> list[Loan]: ...
+
+       @abstractmethod
        def save(self, loan: Loan) -> None: ...
+
+
+   class Clock(ABC):
+       @abstractmethod
+       def now(self) -> datetime: ...
+   ```
+
+   ```python
+   # application/borrow_book.py
+   from collections.abc import Callable
+   from dataclasses import dataclass
+
+   from application.ports import Clock, LoanRepository
+   from domain.loan import BookId, Loan, MemberId
+   from domain.loan_policy import can_borrow
+
+
+   @dataclass(frozen=True)
+   class Borrowed:
+       loan: Loan
+
+
+   @dataclass(frozen=True)
+   class LimitReached:
+       pass
+
+
+   BorrowResult = Borrowed | LimitReached
+
 
    def make_borrow_book(loans: LoanRepository, clock: Clock) -> Callable[[MemberId, BookId], BorrowResult]:
        def borrow_book(member_id: MemberId, book_id: BookId) -> BorrowResult:
@@ -188,8 +290,11 @@ Requirement: "A member cannot have more than three active loans."
            loan = Loan.start(member_id, book_id, clock.now())
            loans.save(loan)
            return Borrowed(loan)
+
        return borrow_book
    ```
+
+   A Python adapter subclasses the port, so Python refuses to create an adapter that lacks a method, long before any call reaches it.
 
 7. Check the design, then review:
 
@@ -201,8 +306,8 @@ Requirement: "A member cannot have more than three active loans."
    Review the changes since the "Starting point" commit against the requirement. Classify findings as blocking, non-blocking or deferred. Do not fix anything.
    ```
 
-If the requirement grows machinery, such as retries for a failing notifier, run `complexity-review` before accepting it:
-ask for the simplest option that meets the stated requirement, and note the stronger ones (queue, outbox) as deferred.
+If the work grows machinery, such as retries for a failing notifier, run `complexity-review` before accepting it:
+ask for the simplest option that meets the stated need, and note the stronger ones (queue, outbox) as deferred.
 
 ### Review existing code or a diff
 
@@ -299,7 +404,7 @@ Money: use integer cents or `Decimal`, never floats. Say so before the first tes
 | Coverage | `npx vitest run --coverage` (needs a coverage provider) or `npx jest --coverage` | `pytest --cov=src --cov-report=term-missing` (needs `pytest-cov`) |
 | Mutation testing | `npm init stryker@latest` once, then `npx stryker run`; limit it with `mutate` in the config | `mutmut run`, then `mutmut browse`; limit it with `source_paths` in `[tool.mutmut]` |
 | Types | `npx tsc --noEmit` | `mypy src` |
-| Port | an `interface` | a `typing.Protocol` |
+| Port | an `interface` | an `abc.ABC` subclass with `@abstractmethod` methods |
 
 Mutation testing on a whole codebase takes too long in a session: limit it to the domain folder or the file under change.
 
@@ -307,10 +412,10 @@ Mutation testing on a whole codebase takes too long in a session: limit it to th
 
 The short prompts of the cheat sheet, plus these:
 
-- RED: Write one behavioural test for this scenario. Do not modify production code. Verify it fails for the expected reason.
+- RED: Write one behavioural test for this scenario. Do not change production code. Verify it fails for the expected reason.
 - GREEN: Make the smallest correct change to pass the test. Preserve architectural boundaries. Run all tests.
 - REFACTOR: Suggest concrete simplifications while preserving behaviour. Avoid speculative abstractions.
-- ADAPT: Analyze this new requirement and propose the smallest safe change.
+- ADAPT: Analyze this new business rule and propose the smallest safe change.
 - PRODUCTION: Challenge production readiness, failure scenarios and measurable customer value.
 
 The full versions are in my [prompts for AI-assisted coding exercises](https://github.com/islomar/ai-office/tree/main/prompts/ai-coding-interview).
@@ -321,6 +426,6 @@ The full versions are in my [prompts for AI-assisted coding exercises](https://g
   or use the editor's rename refactoring if the pad has one.
 - **No record of my changes.** Without commits I cannot show or review what changed. Commit the starting state and each green step.
 - **Trusting "it works".** Ask the agent to run the tests and show the output.
-- **Letting the agent drift out of scope.** Keep a `TODO.md` for what it flags, and implement only the agreed increment.
+- **Letting the agent drift out of scope.** Keep a `TODO.md` for what it flags, and build only the agreed increment.
 - **Long skills in a short session.** Architecture reports and full mutation runs belong after the exercise.
 - **Silence.** Say out loud why I accept or reject each suggestion: the reasoning matters as much as the code.
