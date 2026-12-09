@@ -21,6 +21,8 @@
         - [Custom Workflows / Skills (L12)](#custom-workflows--skills-l12)
         - [Agent Replaceability (L13)](#agent-replaceability-l13)
       - [SDD Workflow at a Glance](#sdd-workflow-at-a-glance)
+  - [Spec-Driven Development with the AI Unified Process](#spec-driven-development-with-the-ai-unified-process)
+    - [Workflow](#workflow)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -244,4 +246,32 @@ Replanning (between features)
 └── Revise roadmap
 
 └── Improve your workflow (skills, automation)  
+```
+
+## Spec-Driven Development with the AI Unified Process
+
+- Talk in Tech Excellence by Simon Martinelli
+  - <https://martinelli.ch/>
+- <https://www.youtube.com/watch?v=_O1bOU3-whs>
+- APRESS book, discount code APAUT
+- Five frameworks
+  - OpenSpec
+  - BMAD
+  - GitHub Spec Kit
+  - Kiro (AWS)
+  - AI Unified Process
+- <https://unifiedprocess.ai/>
+- <https://github.com/AI-Unified-Process/marketplace>
+- Methodology: <https://unifiedprocess.ai/methodology.html>
+- Brownfield: <https://unifiedprocess.ai/brownfield.html>
+
+### Workflow
+
+```text
+Inception        Elaboration                                   Construction                                    Transition
+─────────────    ──────────────────────────────────────────    ────────────────────────────────────────────    ──────────────────────
+/requirements →  /entity-model → /stack → /use-case-diagram →  /use-case-spec → implement → test → coverage →  /acceptance-protocol
+                                          ↘ /business-process  /test-case     → automate the journey           /user-guide
+                                            (optional)                                                         /release-notes
+                 /spec-review at any point, /next names the next step
 ```
