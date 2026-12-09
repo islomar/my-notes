@@ -26,7 +26,7 @@ Phases 1 to 3 fit in one Claude Code session of under an hour.
 ### Timeline
 
 ```mermaid
-flowchart LR
+flowchart TD
     subgraph session["One Claude Code session (under 1 hour)"]
         direction LR
         D["1. Diverge<br/>grill-me<br/>25 questions, one at a time<br/><b>21 min</b>"]
