@@ -14,6 +14,7 @@
     - [Skills for refactoring](#skills-for-refactoring)
     - [Skills for TDD](#skills-for-tdd)
     - [Skills for learning](#skills-for-learning)
+    - [Skills for repo and codebase analysis](#skills-for-repo-and-codebase-analysis)
     - [Skills for SW design](#skills-for-sw-design)
     - [How to create a skill](#how-to-create-a-skill)
     - [How to install a skill](#how-to-install-a-skill)
@@ -138,6 +139,10 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - <https://github.com/mattpocock/skills/blob/main/skills/engineering/code-review/SKILL.md>
 - <https://github.com/alibaba/open-code-review>
+  - I uninstalled it on 2026-12-09, together with its global `ocr` command.
+  - I never used it in two months, and it duplicated five other reviewers: the built-in `/code-review` and `/simplify`, `/ship`, the `code-review` plugin and `mattpocock-skills:code-review`.
+  - Its `/review` applies fixes on its own. I want reviews that only report findings, so I decide what changes.
+  - It runs a separate CLI installed with npm, and my skill gate did not check plugins yet.
 - <https://github.com/jcesarperez/review-powers>
 
 ### Skills for taking smaller safer steps
@@ -171,6 +176,31 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - <https://github.com/mattpocock/skills/tree/main/skills/engineering/retro>
 - [`/ce-retro`](https://github.com/eferro/skill-factory/blob/1498d552b6f909e8e64321e347db1e59ad5126e8/output_skills/ai/ce-retro/SKILL.md)
+
+### Skills for repo and codebase analysis
+
+- [`/onboard-repo`](https://github.com/islomar/ai-office/blob/main/skills/onboard-repo/SKILL.md) (mine)
+  - Explains what a repository is and how it works: purpose, domain, components, stack, main flow, tests, conventions and decisions.
+  - Starts with a Mermaid architecture diagram. In Claude Code it runs in a forked subagent, so only the report comes back.
+- [`/mattpocock-skills:improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
+  - Looks for ways to deepen modules and simplify the architecture. See [its docs](https://github.com/mattpocock/skills/blob/main/docs/engineering/improve-codebase-architecture.md).
+  - It is slash-only: it never runs on its own, so type it.
+- TanStack Oracles
+  - <https://tanstack.com/oracles/latest>
+  - Give your agents a way to check their work.
+  - <https://tanstack.com/oracles/latest/docs/try-oracles>
+  - Pick a project you know well and let your coding agent investigate one function, feature or troublesome interaction. Paste the prompt below to start.
+  - Oracles helps you and your coding agent find bugs, tackle difficult changes and build more ambitious software. Use it with applications, services, tools and libraries.
+  - Fix bugs you've learned to live with. Revisit designs you've been afraid to change.
+  - [TanStack Just Made AI Agents Test Better](https://www.youtube.com/watch?v=R2S8JaNQAjc) - 10 min. video
+
+  ```text
+  Show me what oracle testing with @tanstack/oracles can find in this repository.
+
+  Download https://raw.githubusercontent.com/TanStack/oracles/main/packages/oracles/skills/oracles-explore/SKILL.md
+
+  Read it in full and follow it to explore this repository with Oracles.
+  ```
 
 ### Skills for SW design
 
