@@ -37,15 +37,15 @@ Phases 1 to 3 fit in one Claude Code session of under an hour.
 flowchart TD
     subgraph session["One Claude Code session (under 1 hour)"]
         direction LR
-        D["1. Diverge<br/>grill-me<br/>25 questions, one at a time<br/><b>21 min</b>"]
-        C["2. Converge<br/>complexity-review<br/>+ hamburger-method<br/><b>17 min</b>"]
+        D["1. Diverge<br/><code>/grill-me</code><br/>25 questions, one at a time<br/><b>21 min</b>"]
+        C["2. Converge<br/><code>/complexity-review</code><br/>+ <code>/hamburger-method</code><br/><b>17 min</b>"]
         R["3. Record<br/>1 Jira card: slice 1 only<br/>+ postponed decisions table<br/><b>16 min</b>"]
         D --> C --> R
     end
     subgraph build["Slice 1 in production ~38 h later"]
         direction LR
-        E["4. Make the change easy<br/>thin-wrappers<br/>+ hexagonal-architecture<br/>no new behaviour<br/><b>~1 day</b>"]
-        H["5. Make the easy change<br/>small-safe-steps, TDD<br/>+ mutation-testing<br/>each push deployed<br/><b>~1.5 days</b>"]
+        E["4. Make the change easy<br/><code>/thin-wrappers</code><br/>+ <code>/hexagonal-architecture</code><br/>no new behaviour<br/><b>~1 day</b>"]
+        H["5. Make the easy change<br/><code>/small-safe-steps</code>, TDD<br/>+ <code>/mutation-testing</code><br/>each push deployed<br/><b>~1.5 days</b>"]
         E --> H
     end
     P["6. Learn in production<br/>beta with real users<br/><b>days 3-5</b>"]
@@ -81,15 +81,15 @@ An AFK (Away From Keyboard) agent works the night shift.
 ```mermaid
 flowchart TD
     subgraph day["Day shift: human in the loop"]
-        G["/grill-me<br/>~20 min conversation"] --> DM["/domain-modeling<br/>updates GLOSSARY.md"]
+        G["<code>/grill-me</code><br/>~20 min conversation"] --> DM["<code>/domain-modeling</code><br/>updates GLOSSARY.md"]
         DM --> SZ{"Small change?"}
-        SZ -->|yes| IMP["/implement"]
-        SZ -->|no| SPEC["/to-spec<br/>(PRD, not reviewed)"]
-        SPEC --> TK["/to-tickets<br/>vertical slices, user stories"]
+        SZ -->|yes| IMP["<code>/implement</code>"]
+        SZ -->|no| SPEC["<code>/to-spec</code><br/>(PRD, not reviewed)"]
+        SPEC --> TK["<code>/to-tickets</code><br/>vertical slices, user stories"]
         TK --> GH[("GitHub issues<br/>with blocking links")]
     end
     subgraph night["Night shift: AFK agent"]
-        LOOP["pnpm sandcastle<br/>Ralph loop, one at a time<br/>max 100 iterations"]
+        LOOP["<code>pnpm sandcastle</code><br/>Ralph loop, one at a time<br/>max 100 iterations"]
         LOOP --> COMMITS["Commits, no push<br/>(example: 5 iterations, 8 commits, ~1.5 h)"]
     end
     GH --> LOOP
@@ -134,7 +134,7 @@ PR lifetime stayed flat because the client requires one extra human approval bef
 
 ```mermaid
 flowchart LR
-    DIS["Discovery"] --> SPEC["Specification<br/>grill-me, to-spec, to-tickets"]
+    DIS["Discovery"] --> SPEC["Specification<br/><code>/grill-me</code>, <code>/to-spec</code>,<br/><code>/to-tickets</code>"]
     SPEC --> DES["Design"]
     DES --> IMP["Implementation"]
     IMP --> VER["Verification"]
@@ -160,9 +160,9 @@ Blue: automated before AI.
 flowchart TD
     A["Jun 2025: rules<br/>CLAUDE.md, ESLint, Prettier,<br/>3 test levels, decision records"]
     B["Commands, then skills<br/>atomic steps: read ticket, commit, PR"]
-    C["Mar 2026: /implement skill<br/>chains ticket to draft PR<br/>in one chat session"]
+    C["Mar 2026: <code>/implement</code> skill<br/>chains ticket to draft PR<br/>in one chat session"]
     D["May 2026: deterministic guardrails<br/>hooks, lints, checks"]
-    E["Jun 2026: /implement workflow<br/>script with subagents, typed outputs"]
+    E["Jun 2026: <code>/implement</code> workflow<br/>script with subagents, typed outputs"]
     F["Orchestrator<br/>unattended, on each dev's machine"]
     A -->|"bottleneck: human launches<br/>skill after skill"| B
     B --> C
@@ -215,7 +215,7 @@ flowchart TD
     RT --> GATE{"Completeness gate<br/>LLM checks the ticket"}
     GATE -->|incomplete| ASK
     GATE -->|ready| WT["Create worktree"]
-    WT --> WF["Run /implement workflow"]
+    WT --> WF["Run <code>/implement</code> workflow"]
     WF -->|"blocking question"| ASK["Notify human<br/>Slack or Mac app"]
     ASK -->|"decision as a comment"| HB
     WF --> DPR["Draft PR"]
