@@ -16,7 +16,7 @@
 
 # AI workflows and frameworks
 
-Diagrams of the Eduardo Ferro and Matt Pocock workflows: [AI workflows summary](AI_workflows_summary.md).
+Diagrams of the Eduardo Ferro, Matt Pocock and 540 workflows: [AI workflows summary](AI_workflows_summary.md).
 
 ## General
 

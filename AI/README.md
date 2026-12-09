@@ -271,7 +271,7 @@ gh api 'repos/eferro/skill-factory/commits?path=output_skills/practices/complexi
 ## AI workflows and frameworks
 
 - [AI workflows and frameworks](./AI_workflows_and_frameworks.md)
-- [AI workflows summary](./AI_workflows_summary.md): diagrams of the Eduardo Ferro and Matt Pocock workflows
+- [AI workflows summary](./AI_workflows_summary.md): diagrams of the Eduardo Ferro, Matt Pocock and 540 workflows
 
 ## LLM tooling and comparisons
 
