@@ -73,6 +73,7 @@
   - [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
   - [`/small-safe-steps`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/small-safe-steps) (eferro)
   - [`/mutation-testing`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+    - Also <https://alexop.dev/posts/mutation-testing-ai-agents-vitest-browser-mode/>
   - [`thin-wrappers`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/thin-wrappers) (eferro)
   - [`hexagonal-architecture`](https://github.com/eferro/skill-factory/tree/main/output_skills/design/hexagonal-architecture)  
   - [`/refactoring`](https://github.com/eferro/skill-factory/tree/main/output_skills/practices/refactoring)
@@ -159,6 +160,13 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 
 - [`/test-desiderata`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/test-desiderata)
 - [`/mutation-testing`](https://github.com/eferro/skill-factory/tree/main/output_skills/testing/mutation-testing)
+- <https://alexop.dev/posts/mutation-testing-ai-agents-vitest-browser-mode/>
+- [Mutation testing skill by Paul Hammond](https://github.com/citypaul/.dotfiles/blob/main/claude/.claude/skills/mutation-testing/SKILL.md)
+  - More focused on JS/TS with Stryker
+- [arch-mutation-test.sh](https://gist.github.com/trikitrok/c490522de807b73d040df26b9d86b313) by trikitrok - Architecture Mutation Testing Script
+- <https://github.com/trikitrok/test-coverage-improvement>
+  - Test coverage + mutation testing
+  - <https://github.com/trikitrok/test-coverage-improvement/blob/main/skills/test-coverage-improvement/SKILL.md>
 
 ### Skills for refactoring
 
@@ -185,7 +193,9 @@ When two skills give the same kind of trigger ("debug this"), which one fires is
 - [`/mattpocock-skills:improve-codebase-architecture`](https://github.com/mattpocock/skills/tree/main/skills/engineering/improve-codebase-architecture)
   - Looks for ways to deepen modules and simplify the architecture. See [its docs](https://github.com/mattpocock/skills/blob/main/docs/engineering/improve-codebase-architecture.md).
   - It is slash-only: it never runs on its own, so type it.
-- TanStack Oracles
+- `/claude-flow:run-reviewers src/main, src/test`
+  - <https://github.com/chiaradiamarcelo/claude-flow#ad-hoc-reviews>
+- **TanStack Oracles**
   - <https://tanstack.com/oracles/latest>
   - Give your agents a way to check their work.
   - <https://tanstack.com/oracles/latest/docs/try-oracles>
