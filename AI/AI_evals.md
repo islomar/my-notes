@@ -33,6 +33,7 @@
   - <https://github.com/langchain-ai/langsmith-claude-code-plugins>
 - <https://live.bytebytego.com/courses/ai-evals>
 - [Cómo medir y mejorar la calidad de las respuestas de tu LLM: métricas, pruebas y ajustes que funcionan](https://benjagarrido.com/como-medir-y-mejorar-la-calidad-de-las-respuestas-de-tu-llm-metricas-pruebas-y-ajustes-que-funcionan/)
+- [AI Evals Advanced Masterclass in Under 57 Minutes](https://www.youtube.com/watch?v=ztN6bE_FuQQ)
 
 ## Tools
 
@@ -47,3 +48,5 @@
 - [Red teaming](https://en.wikipedia.org/wiki/Red_team)
 - False positives
 - [Reward hacking](https://en.wikipedia.org/wiki/Reward_hacking)
+
+![eval engineering 101](images/eva-engineering-101.png)
