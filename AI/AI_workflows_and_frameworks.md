@@ -9,7 +9,7 @@
       - [General](#general-1)
       - [Abraham Vallez](#abraham-vallez)
       - [Joe Bew](#joe-bew)
-      - [Marcelo Charadia](#marcelo-charadia)
+      - [Marcelo Chiaradia](#marcelo-chiaradia)
       - [Codely](#codely)
       - [Eduardo Ferro: building got cheap, complexity didn't](#eduardo-ferro-building-got-cheap-complexity-didnt)
       - [Real-world feature build with Claude Code: every step explained (Matt Pocock)](#real-world-feature-build-with-claude-code-every-step-explained-matt-pocock)
@@ -88,7 +88,7 @@ pitch     features        an appetite cut     one slice:        checklist     co
   - A spec-first, test-driven engineering workflow for Claude Code and GitHub Copilot CLI. Hand your coding agent the whole feature while you stay in the loop! Works with any stack.
 - /aido:1-plan --> /aido:2-implement --> /aido:3-organize-commits --> /aido:4-open-pr --> /aido:5-handle-review
 
-#### Marcelo Charadia
+#### Marcelo Chiaradia
 
 - <https://github.com/chiaradiamarcelo/claude-flow>
 - Workflow:
