@@ -7,6 +7,9 @@
   - [Frameworks and workflows](#frameworks-and-workflows)
     - [From specific people](#from-specific-people)
       - [General](#general-1)
+      - [Abraham Vallez](#abraham-vallez)
+      - [Joe Bew](#joe-bew)
+      - [Marcelo Charadia](#marcelo-charadia)
       - [Codely](#codely)
       - [Eduardo Ferro: building got cheap, complexity didn't](#eduardo-ferro-building-got-cheap-complexity-didnt)
       - [Real-world feature build with Claude Code: every step explained (Matt Pocock)](#real-world-feature-build-with-claude-code-every-step-explained-matt-pocock)
@@ -66,6 +69,34 @@ Diagrams of the Eduardo Ferro, Matt Pocock and 540 workflows: [AI workflows summ
   - Code agnostic skills
   - As a team, we are used to pair and, lately, more and more mob programming.
     We always discuss what to do together, product manager included, and then write the specification in a pair, as a mob, or solo.
+
+#### Abraham Vallez
+
+- <https://github.com/abrahamvallez/bokata>
+- Shape, slice and build in small steps.
+
+```text
+shape  →  feature map  →  slice            →  spec           →  plan       →  code (TDD)
+pitch     features        an appetite cut     one slice:        checklist     commits
+                          into bites and      concrete ACs
+                          proposed slices     you approve
+```
+
+#### Joe Bew
+
+- <https://github.com/joebew42/aido>
+  - A spec-first, test-driven engineering workflow for Claude Code and GitHub Copilot CLI. Hand your coding agent the whole feature while you stay in the loop! Works with any stack.
+- /aido:1-plan --> /aido:2-implement --> /aido:3-organize-commits --> /aido:4-open-pr --> /aido:5-handle-review
+
+#### Marcelo Charadia
+
+- <https://github.com/chiaradiamarcelo/claude-flow>
+- Workflow:
+  - **Step 0**:   EnterWorktree         (fresh branch off origin/<default>)
+  - **Phase 1**:  `/intent-and-goal`      → scenarios approved → writes specification.md
+  - **Phase 2**:  `/run-pipeline`         architect → test-designer → developer, per scenario, ONE AT A TIME
+  - **Phase 3**:  `/run-reviewers`        (once, all changed files; relevant reviewers in parallel)
+  - **Phase 4**:  triage by severity → developer fix → `/run-reviewers` again, until PASS or 2 rounds
 
 #### Codely
 
@@ -202,3 +233,20 @@ Diagrams of the Eduardo Ferro, Matt Pocock and 540 workflows: [AI workflows summ
 - [Experiment from someone in LinkedIn](https://lnkd.in/p/eG5Nps8e)
 - <https://github.com/Bellows-AI/bellows>
   - Software Engineering factory control plane
+- <https://github.com/cbeeswax/software-factory>  
+  - <https://lnkd.in/p/eEyE_Uwx>
+  - Turn labelled GitHub issues into reviewed pull requests, in Claude Code or GitHub Copilot.
+  - An agentic software factory: GitHub issues go in, and reviewed pull requests come out.
+    Specialist agents do the work, from intake and spec to build and review.
+    A small deterministic program, not an agent, decides what happens next at every step.
+    A person is asked only when the stakes call for it.
+- [RossumWorks](https://github.com/MeterianHQ/rossumworks)
+  - <https://lnkd.in/p/e6n79UZn>
+    - " In RossumWorks the work starts from an issue, not from a schedule: you add the label factory, and a worker takes it.
+      The worker does not run in CI: each developer runs it on their own machine, with their own Claude subscription or Anthropic API key.
+      GitHub is the only database. A status comment on the issue holds the state, like your ledger."
+  - A simple AI factory using your Claude and running on GitHub
+  - RossumWorks is an AI factory that runs on GitHub. The factory takes an issue, writes the change, builds it, reviews it, opens a pull request, and merges it if safe. It asks for your help when needed.
+  - The factory does its work with `claude` sessions.
+    The provider gives these sessions their access to Claude, and pays for them.
+    The two providers are your Claude subscription and an Anthropic API key.
